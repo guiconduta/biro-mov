@@ -4,6 +4,7 @@ import { Navigation } from "@/components/site/Navigation";
 import { Footer } from "@/components/site/Footer";
 import { LiteYouTube } from "@/components/LiteYouTube";
 import { getCase, getFeaturedCases, getVideo, getVideosOfProject } from "@/lib/catalog";
+import { getStrings } from "@/content/i18n";
 
 export function generateStaticParams() {
   return getFeaturedCases().map((c) => ({ slug: c.slug }));
@@ -35,7 +36,7 @@ export default async function CasePage({
 
   return (
     <>
-      <Navigation />
+      <Navigation t={getStrings("pt")} />
       <main id="main" className="wrap section">
         <span className="eyebrow">Case</span>
         <h1 className="h-section" style={{ marginTop: 14 }}>{c.title}</h1>
@@ -69,7 +70,7 @@ export default async function CasePage({
           </div>
         )}
       </main>
-      <Footer />
+      <Footer t={getStrings("pt")} />
 
       {videos.map((v) => (
         <script

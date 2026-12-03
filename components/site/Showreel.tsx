@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import type { ShowreelConfig } from "@/content/home.config";
+import type { Strings } from "@/content/i18n";
 import { Reveal } from "@/components/ui/Reveal";
 import { IconPlay } from "@/components/icons";
 import { nudgeYouTubeQuality, ytEmbedSrc } from "@/lib/youtube";
@@ -49,7 +50,7 @@ function Player({ cfg, title }: { cfg: ShowreelConfig; title: string }) {
   );
 }
 
-export function Showreel({ config }: { config: ShowreelConfig }) {
+export function Showreel({ config, t }: { config: ShowreelConfig; t: Strings }) {
   const hasVideo =
     (config.provider === "file" && !!config.videoUrl) ||
     (config.provider === "vimeo" && !!config.vimeoId) ||
@@ -70,7 +71,7 @@ export function Showreel({ config }: { config: ShowreelConfig }) {
     <section id="showreel" className="showreel" aria-labelledby="showreel-label">
       <Reveal>
         <div className="showreel__head">
-          <h2 id="showreel-label" className="label">SHOWREEL</h2>
+          <h2 id="showreel-label" className="label">{t.labels.showreel}</h2>
         </div>
       </Reveal>
 
@@ -82,7 +83,7 @@ export function Showreel({ config }: { config: ShowreelConfig }) {
             onPointerLeave={() => setHover(false)}
           >
             {playing ? (
-              <Player cfg={config} title="Showreel BIRO.mov" />
+              <Player cfg={config} title={t.reel.title} />
             ) : (
               <>
                 {config.poster ? (
@@ -95,14 +96,14 @@ export function Showreel({ config }: { config: ShowreelConfig }) {
                 {showPreview && (
                   <video className="showreel__preview" src={config.previewUrl} muted loop playsInline autoPlay preload="none" />
                 )}
-                <button type="button" className="showreel__play" onClick={() => setPlaying(true)} aria-label="Reproduzir showreel">
+                <button type="button" className="showreel__play" onClick={() => setPlaying(true)} aria-label={t.reel.play}>
                   <IconPlay size={26} />
                 </button>
               </>
             )}
           </div>
         ) : (
-          <div className="showreel__frame showreel__frame--empty" role="img" aria-label="Espaço reservado para o showreel (vídeo ainda não adicionado)">
+          <div className="showreel__frame showreel__frame--empty" role="img" aria-label={t.reel.empty}>
             <div className="showreel__placeholder" aria-hidden />
             <div className="showreel__sweep" aria-hidden />
             <span className="showreel__play showreel__play--off" aria-hidden>

@@ -2,6 +2,7 @@
 
 import { type PointerEvent, type ReactNode } from "react";
 import { WHY_ME, type WhyIcon } from "@/content/home.config";
+import type { Strings } from "@/content/i18n";
 import { Reveal } from "@/components/ui/Reveal";
 import { IconChart, IconClipboard, IconEye, IconPalette, IconSparkle, IconUsers } from "@/components/icons";
 
@@ -39,16 +40,17 @@ const pad = (n: number) => String(n).padStart(2, "0");
  * Os motivos ficam todos à vista: cada cartão entra em foco ao rolar, um depois do outro
  * (o atraso vem do Reveal). Ninguém precisa clicar para ler.
  */
-export function WhyMe() {
-  const items = WHY_ME.items;
+export function WhyMe({ t }: { t: Strings }) {
+  // texto no idioma da página; ícone e etiqueta vêm do home.config
+  const items = WHY_ME.items.map((it, i) => ({ ...it, ...t.why.items[i] }));
 
   return (
     <section id="por-que" className="why" aria-labelledby="why-title">
       <div className="why__glow" aria-hidden />
       <Reveal className="why__head">
-        <p className="label">{WHY_ME.eyebrow}</p>
-        <h2 id="why-title" className="why__title">{WHY_ME.title}</h2>
-        <p className="why__sub">{WHY_ME.sub}</p>
+        <p className="label">{t.why.eyebrow}</p>
+        <h2 id="why-title" className="why__title">{t.why.title}</h2>
+        <p className="why__sub">{t.why.sub}</p>
       </Reveal>
 
       <ul className="why__grid">

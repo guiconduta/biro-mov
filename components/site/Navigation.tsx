@@ -2,7 +2,9 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { CONTACT, NAV, mailUrl, telUrl } from "@/content/home.config";
+import { CONTACT, mailUrl, telUrl } from "@/content/home.config";
+import type { Strings } from "@/content/i18n";
+import { LOCALE_COOKIE, LOCALES, localePath, type Locale } from "@/content/locales";
 import { IconClose, IconInstagram, IconMail, IconYoutube } from "@/components/icons";
 
 type NavLink = { label: string; href: string };
@@ -15,6 +17,48 @@ function NavColumn({ links, onClick }: { links: readonly NavLink[]; onClick?: ()
           <Link href={l.href} className="nav__link" onClick={onClick}>
             <span>{l.label}</span>
           </Link>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+/** Os links do menu, na ordem da Home, no idioma da página ("/#sobre", "/en#sobre"...). */
+function navLinks(t: Strings, locale: Locale): NavLink[] {
+  const home = localePath(locale);
+  const n = t.nav;
+  return [
+    { label: n.home, href: `${home}#inicio` },
+    { label: n.reel, href: `${home}#showreel` },
+    { label: n.work, href: `${home}#trabalhos` },
+    { label: n.about, href: `${home}#sobre` },
+    { label: n.how, href: `${home}#como-trabalho` },
+    { label: n.contact, href: `${home}#contato` },
+  ];
+}
+
+/**
+ * PT · EN · ES. Clicar grava a escolha num cookie (1 ano): o middleware passa a respeitá-la
+ * em vez de decidir pelo país. path = a página equivalente no outro idioma ("/" ou "/work").
+ */
+function LangSwitch({ locale, path, label, className = "" }: { locale: Locale; path: string; label: string; className?: string }) {
+  const remember = (l: Locale) => {
+    document.cookie = `${LOCALE_COOKIE}=${l}; path=/; max-age=31536000; samesite=lax`;
+  };
+  return (
+    <ul className={`lang ${className}`.trim()} aria-label={label}>
+      {LOCALES.map((l, i) => (
+        <li key={l} style={{ ["--i" as string]: i }}>
+          <a
+            href={localePath(l, path)}
+            hrefLang={l === "pt" ? "pt-BR" : l}
+            lang={l === "pt" ? "pt-BR" : l}
+            className="lang__a"
+            aria-current={l === locale ? "true" : undefined}
+            onClick={() => remember(l)}
+          >
+            {l.toUpperCase()}
+          </a>
         </li>
       ))}
     </ul>
@@ -44,7 +88,19 @@ export function Socials({ className = "" }: { className?: string }) {
 }
 
 /** intro: na home, o menu só se materializa quando a abertura (BIRO → foto) chega nele. */
-export function Navigation({ intro = false }: { intro?: boolean }) {
+export function Navigation({
+  intro = false,
+  locale = "pt",
+  path = "/",
+  t,
+}: {
+  intro?: boolean;
+  locale?: Locale;
+  /** a página atual sem o prefixo do idioma ("/" ou "/work"), para o seletor de idioma */
+  path?: string;
+  t: Strings;
+}) {
+  const links = navLinks(t, locale);
   const [hidden, setHidden] = useState(false);
   const [open, setOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
@@ -95,9 +151,10 @@ export function Navigation({ intro = false }: { intro?: boolean }) {
 
   return (
     <>
+      <a className="skip-link" href="#main">{t.nav.skip}</a>
       <header className={"nav" + (intro ? " nav--intro" : "") + (hidden && !open ? " nav--hidden" : "")}>
-        <nav aria-label="Principal" className="nav__cols">
-          <NavColumn links={[...NAV.col1, ...NAV.col2]} />
+        <nav aria-label={t.nav.mainNav} className="nav__cols">
+          <NavColumn links={links} />
         </nav>
 
         <button
@@ -109,12 +166,13 @@ export function Navigation({ intro = false }: { intro?: boolean }) {
           onClick={() => setOpen((v) => !v)}
         >
           <span className="nav__toggle-bars" aria-hidden />
-          <span>Menu</span>
+          <span>{t.nav.menu}</span>
         </button>
 
         <div className="nav__contact">
-          <a href={telUrl} className="nav__phone">{CONTACT.phoneDisplay}</a>
+          <a href={telUrl} className="nav__phone">{t.phoneDisplay}</a>
           <Socials />
+          <LangSwitch locale={locale} path={path} label={t.nav.language} className="lang--nav" />
         </div>
       </header>
 
@@ -125,17 +183,18 @@ export function Navigation({ intro = false }: { intro?: boolean }) {
         data-open={open}
         role="dialog"
         aria-modal="true"
-        aria-label="Menu"
+        aria-label={t.nav.menu}
         hidden={!open}
       >
-        <button type="button" className="menu__close" onClick={close} aria-label="Fechar menu">
+        <button type="button" className="menu__close" onClick={close} aria-label={t.nav.closeMenu}>
           <IconClose size={26} />
         </button>
-        <nav aria-label="Menu mobile" className="menu__nav">
-          <NavColumn links={[...NAV.col1, ...NAV.col2]} onClick={() => setOpen(false)} />
+        <nav aria-label={t.nav.mobileNav} className="menu__nav">
+          <NavColumn links={links} onClick={() => setOpen(false)} />
         </nav>
         <div className="menu__foot">
-          <a href={telUrl} className="nav__phone">{CONTACT.phoneDisplay}</a>
+          <LangSwitch locale={locale} path={path} label={t.nav.language} />
+          <a href={telUrl} className="nav__phone">{t.phoneDisplay}</a>
           <Socials />
         </div>
       </div>

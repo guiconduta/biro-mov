@@ -14,8 +14,8 @@ function timecode(frames: number) {
   return `${p(Math.floor(s / 3600))}:${p(Math.floor(s / 60) % 60)}:${p(s % 60)}:${p(f)}`;
 }
 
-function sectionLabel(sec: HTMLElement) {
-  if (sec.id === "inicio") return "Início";
+function sectionLabel(sec: HTMLElement, homeLabel: string) {
+  if (sec.id === "inicio") return homeLabel;
   const l = sec.querySelector(".label")?.textContent?.trim();
   if (l) return l;
   const by = sec.getAttribute("aria-labelledby");
@@ -28,7 +28,7 @@ function sectionLabel(sec: HTMLElement) {
  * arrastar a agulha para ir direto a um ponto. Some na abertura (o hero fica limpo) e dentro
  * do "Como trabalho", que tem a timeline dele.
  */
-export function ScrollTimecode() {
+export function ScrollTimecode({ homeLabel = "Início" }: { homeLabel?: string }) {
   const rootRef = useRef<HTMLDivElement>(null);
   const barRef = useRef<HTMLDivElement>(null);
   const timeRef = useRef<HTMLSpanElement>(null);
@@ -45,7 +45,7 @@ export function ScrollTimecode() {
       setMarks(
         secs.map((s) => ({
           id: s.id,
-          label: sectionLabel(s),
+          label: sectionLabel(s, homeLabel),
           at: Math.min(1, (s.getBoundingClientRect().top + window.scrollY) / max),
         })),
       );
@@ -54,7 +54,7 @@ export function ScrollTimecode() {
     const ro = new ResizeObserver(measure);
     ro.observe(document.body);
     return () => ro.disconnect();
-  }, []);
+  }, [homeLabel]);
 
   useEffect(() => {
     const root = rootRef.current;

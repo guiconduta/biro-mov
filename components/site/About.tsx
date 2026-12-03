@@ -1,6 +1,7 @@
 import { Fragment } from "react";
 import Image from "next/image";
-import { ABOUT, SOBRE_HEADLINE, SOBRE_TEXT } from "@/content/home.config";
+import { ABOUT } from "@/content/home.config";
+import type { Strings } from "@/content/i18n";
 import { Reveal } from "@/components/ui/Reveal";
 
 /** Cada palavra vira um <span class="w"> com a sua posição (--wi), para o texto entrar palavra por palavra. */
@@ -12,7 +13,9 @@ function words(text: string, start: number) {
   ));
 }
 
-export function About() {
+export function About({ t }: { t: Strings }) {
+  const SOBRE_HEADLINE = t.about.headline;
+  const SOBRE_TEXT = t.about.text;
   const paragraphs = SOBRE_TEXT.trim() ? SOBRE_TEXT.trim().split(/\n\s*\n/) : [];
   // a contagem das palavras continua de um parágrafo para o outro
   const offsets = paragraphs.map((_, i) => paragraphs.slice(0, i).reduce((n, p) => n + p.split(/\s+/).length, 0));
@@ -39,7 +42,7 @@ export function About() {
           <div className="about__photo">
             <Image
               src={ABOUT.photo}
-              alt={ABOUT.photoAlt}
+              alt={t.about.photoAlt}
               width={ABOUT.photoWidth}
               height={ABOUT.photoHeight}
               sizes="(min-width: 900px) 44vw, 100vw"

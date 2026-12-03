@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent, type TouchEvent } from "react";
 import { WORKFLOW_DATA } from "@/content/home.config";
+import type { Strings } from "@/content/i18n";
 import { IconArrow } from "@/components/icons";
 
 const FPS = 24;
@@ -43,8 +44,9 @@ function Wave({ bars }: { bars: number[] }) {
  * sob a agulha aparece grande no monitor. A navegação é por clique (clipes, setas, teclado ou
  * arrastar no celular) — a seção tem uma tela de altura e não prende a rolagem.
  */
-export function Workflow() {
-  const steps = WORKFLOW_DATA;
+export function Workflow({ t }: { t: Strings }) {
+  // texto no idioma da página; foto e enquadramento vêm do home.config, etapa por etapa
+  const steps = WORKFLOW_DATA.map((s, i) => ({ ...s, ...t.how.steps[i] }));
   const n = steps.length;
   const stageRef = useRef<HTMLDivElement>(null);
   const tcRef = useRef<HTMLSpanElement>(null);
@@ -116,7 +118,7 @@ export function Workflow() {
   if (!n) {
     return (
       <section id="como-trabalho" className="workflow workflow--empty" aria-labelledby="workflow-label">
-        <h2 id="workflow-label" className="label">COMO TRABALHO</h2>
+        <h2 id="workflow-label" className="label">{t.labels.how}</h2>
         <p className="workflow__empty todo">[WORKFLOW_DATA]</p>
       </section>
     );
@@ -133,7 +135,7 @@ export function Workflow() {
     >
       <div ref={stageRef} className="workflow__stage" onKeyDown={onKey}>
         <div className="workflow__top">
-          <h2 id="workflow-label" className="label">COMO TRABALHO</h2>
+          <h2 id="workflow-label" className="label">{t.labels.how}</h2>
           <span className="workflow__tc" aria-hidden>
             <span className="workflow__rec" />
             <span ref={tcRef}>00:00:00:00</span>
@@ -159,14 +161,14 @@ export function Workflow() {
             {step.text ? (
               <p className="workflow__text" key={`x${active}`}>{step.text}</p>
             ) : (
-              <p className="workflow__text todo" key={`x${active}`}>[TEXTO DA ETAPA]</p>
+              <p className="workflow__text todo" key={`x${active}`}>{t.how.todo}</p>
             )}
           </div>
           <div className="workflow__ctrl">
-            <button type="button" className="workflow__nav" onClick={() => goTo(active - 1)} disabled={active === 0} aria-label="Etapa anterior">
+            <button type="button" className="workflow__nav" onClick={() => goTo(active - 1)} disabled={active === 0} aria-label={t.how.prev}>
               <IconArrow size={16} className="workflow__nav-back" />
             </button>
-            <button type="button" className="workflow__nav" onClick={() => goTo(active + 1)} disabled={active === n - 1} aria-label="Próxima etapa">
+            <button type="button" className="workflow__nav" onClick={() => goTo(active + 1)} disabled={active === n - 1} aria-label={t.how.next}>
               <IconArrow size={16} />
             </button>
           </div>

@@ -30,9 +30,21 @@ if (!fontPath || !fs.existsSync(fontPath)) {
 const font = opentype.loadSync(fontPath);
 const UPM = 1000;
 const WORD = "BIRO";
-const PAIR_A = ["DIREÇÃO", "PRODUÇÃO"]; // sob o B
-const PAIR_B = ["AUDIO", "VISUAL"]; // sob o O
-const DESC_TEXT = "direção e produção audiovisual"; // como um leitor de tela lê o descritor
+// Descritor por idioma: [par sob o B, par sob o O, como um leitor de tela lê o descritor]
+const LOCALES = {
+  pt: [["DIREÇÃO", "PRODUÇÃO"], ["AUDIO", "VISUAL"], "direção e produção audiovisual"],
+  en: [["DIRECTION", "PRODUCTION"], ["AUDIO", "VISUAL"], "audiovisual direction and production"],
+  es: [["DIRECCIÓN", "PRODUCCIÓN"], ["AUDIO", "VISUAL"], "dirección y producción audiovisual"],
+};
+// a fonte precisa ter todas as letras (sem isso sairia um quadrado no lugar do Ó, por exemplo)
+for (const [, [a, b]] of Object.entries(LOCALES)) {
+  for (const ch of [...a, ...b].join("")) {
+    if (font.charToGlyphIndex(ch) === 0) {
+      console.error(`A fonte não tem a letra "${ch}"`);
+      process.exit(1);
+    }
+  }
+}
 const TRACK = 0.06; // espacejamento do descritor, em fração do tamanho dele
 const GAP = 22; // distância da base do BIRO até o topo do acento mais alto do descritor (unidades)
 
@@ -88,7 +100,8 @@ function stretch(path, sx, x0) {
  * descSize null -> a palavra mais larga do descritor ocupa a tinta da letra de cima;
  * número -> tamanho fixo. stacked -> cada par em duas linhas (celular).
  */
-function variant({ track, sx, stroke, descSize, stacked = false }) {
+function variant({ track, sx, stroke, descSize, stacked = false, pairs }) {
+  const [PAIR_A, PAIR_B] = pairs;
   const word = font.stringToGlyphs(WORD);
   const box0 = inkBox(WORD, UPM, 0);
   const pad = stroke / 2;
@@ -113,7 +126,10 @@ function variant({ track, sx, stroke, descSize, stacked = false }) {
   // celular: o tamanho é resolvido para a palavra mais larga ocupar a tinta da letra de cima
   const widest = all.reduce((m, w) => (widthAt(w, 100) > widthAt(m, 100) ? w : m));
   // (0,8: um pouco menor que a letra, para a 2ª linha não entrar atrás do cabelo do retrato)
-  const size = descSize ?? 0.8 * 100 * ((B.x2 - B.x1) / widthAt(widest, 100));
+  // desktop: se o par mais longo (ex.: DIRECCIÓN · PRODUCCIÓN) não couber sob o B com um vão
+  // mínimo de 0,9 do tamanho da letra, o descritor desse idioma encolhe só o necessário
+  const pairFit = (B.x2 - B.x1) / (PAIR_A.reduce((n, w) => n + widthAt(w, 100), 0) / 100 + 0.9);
+  const size = descSize != null ? Math.min(descSize, pairFit) : 0.8 * 100 * ((B.x2 - B.x1) / widthAt(widest, 100));
   const boxes = Object.fromEntries(all.map((w) => [w, inkBox(w, size, TRACK)]));
   const top = Math.min(...all.map((w) => boxes[w].y1));
   const bottom = Math.max(...all.map((w) => boxes[w].y2));
@@ -168,11 +184,17 @@ function variant({ track, sx, stroke, descSize, stacked = false }) {
 }
 
 // celular: BIRO junto e um pouco mais largo/grosso (o rosto fica abaixo do nome)
-const tight = variant({ track: 20, sx: 1.12, stroke: 16, descSize: null, stacked: true });
 // desktop: largo e bold, com espaço moderado entre as letras; o descritor mantém o
 // tamanho visual que tinha (79,26u com o BIRO a 42svh -> BIRO agora a DESK_H svh)
 const DESK_H = 50;
-const wide = variant({ track: 110, sx: 1.4, stroke: 26, descSize: 79.26 * (42 / DESK_H) });
+const brands = {};
+for (const [loc, [pa, pb, text]] of Object.entries(LOCALES)) {
+  brands[loc] = {
+    descText: text,
+    wide: variant({ track: 110, sx: 1.4, stroke: 26, descSize: 79.26 * (42 / DESK_H), pairs: [pa, pb] }),
+    tight: variant({ track: 20, sx: 1.12, stroke: 16, descSize: null, stacked: true, pairs: [pa, pb] }),
+  };
+}
 
 const out = `// GERADO por scripts/build-brandmark.mjs — não edite à mão.
 // Contornos da American Captain (fonte NÃO incluída no repositório; ver o script).
@@ -183,12 +205,13 @@ export type BrandVariant = {
   W: number; H: number; stroke: number; descSize: number; descH: number;
   letters: readonly string[]; desc: readonly DescWord[]; dots: readonly string[];
 };
-/** texto do descritor para leitores de tela (os contornos são só desenho) */
-export const DESC_TEXT = ${JSON.stringify(DESC_TEXT)};
+/** por idioma: desktop (wide), celular (tight) e o texto que o leitor de tela lê (descText) */
+export type Brand = { descText: string; wide: BrandVariant; tight: BrandVariant };
 /** desktop: altura do BIRO pensada para ${DESK_H}svh */
 export const BRAND_DESK_H_SVH = ${DESK_H};
-export const BRAND_WIDE: BrandVariant = ${JSON.stringify(wide, null, 2)};
-export const BRAND_TIGHT: BrandVariant = ${JSON.stringify(tight, null, 2)};
+export const BRANDS: Record<"pt" | "en" | "es", Brand> = ${JSON.stringify(brands, null, 2)};
 `;
 fs.writeFileSync(new URL("../components/site/brandmark.generated.ts", import.meta.url), out);
-console.log(`ok · wide ${wide.W}x${wide.H} (desc ${wide.descSize}u) · tight ${tight.W}x${tight.H} (desc ${tight.descSize}u)`);
+for (const [loc, b] of Object.entries(brands)) {
+  console.log(`ok ${loc} · wide ${b.wide.W}x${b.wide.H} (desc ${b.wide.descSize}u) · tight ${b.tight.W}x${b.tight.H} (desc ${b.tight.descSize}u)`);
+}

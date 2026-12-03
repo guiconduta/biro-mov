@@ -1,9 +1,10 @@
 import Image from "next/image";
-import { COPY, HERO } from "@/content/home.config";
+import { HERO } from "@/content/home.config";
+import type { Locale, Strings } from "@/content/i18n";
 import { HeroParallax } from "@/components/ui/HeroParallax";
 import { Magnetic } from "@/components/ui/Magnetic";
 import { IconArrow, IconMouse } from "@/components/icons";
-import { BRAND_TIGHT, BRAND_WIDE, DESC_TEXT, type BrandVariant } from "@/components/site/brandmark.generated";
+import { BRANDS, type BrandVariant } from "@/components/site/brandmark.generated";
 
 /** BIRO + descritor de uma variante; os dois SVGs têm a mesma largura de viewBox = alinhamento exato. */
 function Mark({ v, className }: { v: BrandVariant; className: string }) {
@@ -41,7 +42,9 @@ function Lines({ lines }: { lines: readonly string[] }) {
   );
 }
 
-export function Hero() {
+export function Hero({ t, locale }: { t: Strings; locale: Locale }) {
+  // o descritor (DIREÇÃO · PRODUÇÃO / AUDIO · VISUAL) é desenhado na fonte da marca, um por idioma
+  const { wide: BRAND_WIDE, tight: BRAND_TIGHT, descText: DESC_TEXT } = BRANDS[locale];
   return (
     <HeroParallax className="hero">
       {/* palco: fundo + BIRO + retrato (camadas separadas, todas reais) */}
@@ -68,7 +71,7 @@ export function Hero() {
           <div className="hero__figure">
             <Image
               src={HERO.figure}
-              alt={HERO.figureAlt}
+              alt={t.hero.figureAlt}
               width={HERO.figureWidth}
               height={HERO.figureHeight}
               priority
@@ -83,19 +86,19 @@ export function Hero() {
 
       {/* texto à esquerda */}
       <p className="hero__left hero__tagline">
-        <Lines lines={COPY.heroTagline} />
+        <Lines lines={t.hero.tagline} />
       </p>
 
       {/* texto principal à direita */}
       <p className="hero__statement">
-        <Lines lines={COPY.heroStatement} />
+        <Lines lines={t.hero.statement} />
       </p>
 
       {/* CTA: centralizado horizontalmente, sob o rosto */}
       <div className="hero__cta">
         <Magnetic>
           <a href="#contato" className="btn btn--solid">
-            {COPY.cta}
+            {t.hero.cta}
             <IconArrow size={18} />
           </a>
         </Magnetic>
@@ -103,7 +106,7 @@ export function Hero() {
 
       <a href="#showreel" className="hero__scroll">
         <IconMouse size={22} />
-        <span>{COPY.scroll}</span>
+        <span>{t.hero.scroll}</span>
       </a>
     </HeroParallax>
   );

@@ -7,7 +7,7 @@ import { IconClose } from "@/components/icons";
 import { nudgeYouTubeQuality, ytEmbedSrc } from "@/lib/youtube";
 
 /** Tela do projeto: player do YouTube (só carrega ao abrir) + ficha. Esc, clique fora e o botão fecham. */
-export function ProjectModal({ work, onClose }: { work: Work; onClose: () => void }) {
+export function ProjectModal({ work, onClose, closeLabel }: { work: Work; onClose: () => void; closeLabel: string }) {
   const closeRef = useRef<HTMLButtonElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
   const iframeRef = useRef<HTMLIFrameElement>(null);
@@ -51,7 +51,7 @@ export function ProjectModal({ work, onClose }: { work: Work; onClose: () => voi
   return createPortal(
     <div className="pm" role="dialog" aria-modal="true" aria-label={work.title} onClick={onClose}>
       <div className="pm__panel" ref={panelRef} onClick={(e) => e.stopPropagation()}>
-        <button ref={closeRef} type="button" className="pm__close" onClick={onClose} aria-label="Fechar">
+        <button ref={closeRef} type="button" className="pm__close" onClick={onClose} aria-label={closeLabel}>
           <IconClose size={18} />
         </button>
         <div className={`pm__player${vertical ? " pm__player--v" : ""}`}>

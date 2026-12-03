@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Navigation } from "@/components/site/Navigation";
 import { Footer } from "@/components/site/Footer";
 import { getFeaturedCases } from "@/lib/catalog";
+import { getStrings } from "@/content/i18n";
 
 export const metadata: Metadata = {
   title: "Cases",
@@ -14,7 +15,7 @@ export default function CasesIndex() {
 
   return (
     <>
-      <Navigation />
+      <Navigation t={getStrings("pt")} />
       <main id="main" className="wrap section">
         <span className="eyebrow">Featured Cases</span>
         <h1 className="h-section" style={{ marginTop: 14, marginBottom: 40 }}>Cases</h1>
@@ -39,7 +40,7 @@ export default function CasesIndex() {
           </div>
         )}
       </main>
-      <Footer />
+      <Footer t={getStrings("pt")} />
     </>
   );
 }

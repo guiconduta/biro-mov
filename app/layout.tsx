@@ -33,9 +33,8 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="pt-BR" className={onest.variable}>
+    <html lang="pt-BR" className={onest.variable} suppressHydrationWarning>
       <body>
-        <a className="skip-link" href="#main">Pular para o conteúdo</a>
         {children}
         <Analytics />
       </body>

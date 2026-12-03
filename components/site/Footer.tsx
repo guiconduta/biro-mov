@@ -1,6 +1,7 @@
 import { CONTACT, mailUrl } from "@/content/home.config";
+import type { Strings } from "@/content/i18n";
 
-export function Footer() {
+export function Footer({ t }: { t: Strings }) {
   return (
     <footer className="ftr">
       <span className="ftr__brand" translate="no">BIRO.mov</span>
@@ -13,7 +14,7 @@ export function Footer() {
           <a href={CONTACT.youtubeUrl} target="_blank" rel="noopener noreferrer">YouTube</a>
         </li>
         <li>
-          <a href={mailUrl}>E-mail</a>
+          <a href={mailUrl}>{t.footer.email}</a>
         </li>
       </ul>
     </footer>

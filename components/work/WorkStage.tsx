@@ -4,6 +4,7 @@ import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, 
 import type { Category, PublicVideo } from "@/lib/types";
 import { IconArrow, IconPlay } from "@/components/icons";
 import { nudgeYouTubeQuality, ytEmbedSrc } from "@/lib/youtube";
+import type { Strings } from "@/content/i18n";
 
 type ClientLite = { id: string; name: string };
 
@@ -48,10 +49,16 @@ export function WorkStage({
   videos,
   categories,
   clients,
+  heading,
+  t,
 }: {
   videos: PublicVideo[];
   categories: Category[];
   clients: ClientLite[];
+  /** rótulo no topo ("TRABALHOS", "WORK"...) */
+  heading: string;
+  /** textos da página no idioma dela (categorias e funções traduzidas pelo id) */
+  t: Strings["workPage"];
 }) {
   const [cat, setCat] = useState("");
   const [idx, setIdx] = useState(0);
@@ -62,7 +69,7 @@ export function WorkStage({
   const drag = useRef({ on: false, x: 0, moved: false });
 
   const clientName = useMemo(() => new Map(clients.map((c) => [c.id, c.name])), [clients]);
-  const catLabel = useMemo(() => new Map(categories.map((c) => [c.id, c.label])), [categories]);
+  const catLabel = useMemo(() => new Map(categories.map((c) => [c.id, t.categories[c.id] ?? c.label])), [categories, t]);
   const counts = useMemo(() => {
     const m = new Map<string, number>();
     videos.forEach((v) => m.set(v.category, (m.get(v.category) ?? 0) + 1));
@@ -168,16 +175,16 @@ export function WorkStage({
   return (
     <div className="wk">
       <div className="wk__head">
-        <h1 className="label">TRABALHOS</h1>
-        <div className="wk__cats" role="group" aria-label="Categoria">
+        <h1 className="label">{heading}</h1>
+        <div className="wk__cats" role="group" aria-label={t.categoryGroup}>
           <button type="button" className="chip" aria-pressed={!cat} onClick={() => pickCat("")}>
-            Todas <span>{videos.length}</span>
+            {t.all} <span>{videos.length}</span>
           </button>
           {categories
             .filter((c) => counts.has(c.id))
             .map((c) => (
               <button key={c.id} type="button" className="chip" aria-pressed={cat === c.id} onClick={() => pickCat(c.id)}>
-                {c.label} <span>{counts.get(c.id)}</span>
+                {catLabel.get(c.id)} <span>{counts.get(c.id)}</span>
               </button>
             ))}
         </div>
@@ -187,7 +194,7 @@ export function WorkStage({
         <div className="wk__glow" aria-hidden />
 
         {/* painel flutuante esquerdo: a fila */}
-        <aside className="wk__panel wk__panel--list" aria-label="Fila de vídeos">
+        <aside className="wk__panel wk__panel--list" aria-label={t.queue}>
           <p className="wk__counter">
             <b>{pad(idx + 1)}</b>
             <span>/ {pad(n)}</span>
@@ -212,7 +219,7 @@ export function WorkStage({
           className="wk__scene"
           role="group"
           aria-roledescription="carrossel"
-          aria-label="Vídeos"
+          aria-label={t.videos}
           onPointerDown={onDown}
           onPointerMove={onMove}
           onPointerUp={onUp}
@@ -253,7 +260,7 @@ export function WorkStage({
                         type="button"
                         className="wk__card-btn"
                         tabIndex={a > 2 ? -1 : 0}
-                        aria-label={isCur ? `Reproduzir: ${v.title}` : `Ir para: ${v.title}`}
+                        aria-label={isCur ? `${t.play}: ${v.title}` : `${t.goTo}: ${v.title}`}
                         onClick={() => {
                           if (drag.current.moved) return;
                           if (isCur) setPlaying(true);
@@ -297,23 +304,23 @@ export function WorkStage({
           <h2 className="wk__title" key={cur.id}>{cur.title}</h2>
           <dl className="wk__facts">
             <div>
-              <dt>Categoria</dt>
+              <dt>{t.category}</dt>
               <dd>{catLabel.get(cur.category) ?? cur.category}</dd>
             </div>
             {cur.role.length > 0 && (
               <div>
-                <dt>Função</dt>
-                <dd>{cur.role.join(" · ")}</dd>
+                <dt>{t.role}</dt>
+                <dd>{cur.role.map((r) => t.roles[r] ?? r).join(" · ")}</dd>
               </div>
             )}
             {cur.durationSec > 0 && (
               <div>
-                <dt>Duração</dt>
+                <dt>{t.duration}</dt>
                 <dd>{duration(cur.durationSec)}</dd>
               </div>
             )}
             <div>
-              <dt>Formato</dt>
+              <dt>{t.format}</dt>
               <dd>{cur.format}</dd>
             </div>
           </dl>
@@ -326,7 +333,7 @@ export function WorkStage({
 
       {/* controles: setas + régua para pular direto */}
       <div className="wk__bar">
-        <button type="button" className="wk__nav wk__nav--prev" onClick={() => go(idx - 1)} disabled={idx === 0} aria-label="Vídeo anterior">
+        <button type="button" className="wk__nav wk__nav--prev" onClick={() => go(idx - 1)} disabled={idx === 0} aria-label={t.prev}>
           <IconArrow size={18} />
         </button>
         <span className="wk__bar-n" aria-hidden>
@@ -339,10 +346,10 @@ export function WorkStage({
           max={n}
           value={idx + 1}
           onChange={(e) => go(Number(e.target.value) - 1)}
-          aria-label="Posição na fila de vídeos"
+          aria-label={t.position}
           style={{ "--f": n > 1 ? idx / (n - 1) : 0 } as CSSProperties}
         />
-        <button type="button" className="wk__nav" onClick={() => go(idx + 1)} disabled={idx >= n - 1} aria-label="Próximo vídeo">
+        <button type="button" className="wk__nav" onClick={() => go(idx + 1)} disabled={idx >= n - 1} aria-label={t.next}>
           <IconArrow size={18} />
         </button>
       </div>

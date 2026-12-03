@@ -1,6 +1,7 @@
 import Image from "next/image";
 import type { CSSProperties } from "react";
 import { CLIENTS, type ClientItem } from "@/content/home.config";
+import type { Strings } from "@/content/i18n";
 import { Reveal } from "@/components/ui/Reveal";
 
 /**
@@ -36,11 +37,11 @@ function Item({ c }: { c: ClientItem }) {
   );
 }
 
-export function Clients() {
+export function Clients({ t }: { t: Strings }) {
   return (
     <section id="clientes" className="clients" aria-labelledby="clientes-label">
       <Reveal className="clients__head">
-        <h2 id="clientes-label" className="label">CLIENTES E EXPERIÊNCIAS</h2>
+        <h2 id="clientes-label" className="label">{t.labels.clients}</h2>
       </Reveal>
 
       <Reveal delay={100}>

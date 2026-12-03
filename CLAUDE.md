@@ -58,7 +58,16 @@ Next.js 15 (App Router, TypeScript, Tailwind 4), `zod` pra validar o catálogo,
   `components/LiteYouTube.tsx` — player leve (capa primeiro, iframe só no play,
   `youtube-nocookie`). Isola o player caso um dia migre pra Cloudflare Stream.
 - `content/home.config.ts` — conteúdo editável da Home v4 (showreel, trabalhos, Sobre,
-  clientes, etapas do Como trabalho).
+  clientes, etapas do Como trabalho). É o **português**.
+- **Idiomas (PT / EN / ES):** português na raiz (`/`, `/work`), inglês em `/en`, espanhol em
+  `/es`. Textos em inglês e espanhol: `content/i18n.en.ts` e `content/i18n.es.ts` (mesma forma
+  do português em `content/i18n.ts`; mudou um texto em PT, mude nos três). Fotos, links e ícones
+  vêm só do `home.config.ts`. Toda tradução passa pela minha revisão antes de ir ao ar.
+  `middleware.ts` escolhe o idioma na primeira visita pelo país (Brasil/Portugal → PT, países
+  de língua espanhola → ES, resto → EN); o botão PT/EN/ES do menu grava a escolha num cookie
+  (`biro-lang`) que vence o país. Links diretos `/en` e `/es` e robôs (Google, prévia do
+  WhatsApp) nunca são desviados. O descritor do hero é gerado nos três idiomas pelo
+  `scripts/build-brandmark.mjs`.
 - `scripts/build-seed.mjs` — **fonte de verdade** de vídeos/clientes/projetos. Editar as
   tabelas ali e rodar `npm run seed` (gera `content/*.json`).
 - `lib/catalog.ts` — leitura tipada; remove `grade`/`status` do que vai ao público.
@@ -123,7 +132,8 @@ polimento Nguyan). Peças antigas são recuperáveis pelo git, não reintroduzir
   para descobrir" foi removido a meu pedido); `kicker` vazio esconde a etiqueta pequena.
 - Contato em duas colunas (chamada + contatos diretos | formulário). O formulário **envia
   por WhatsApp** (abre `wa.me` com a mensagem pronta): Nome, E-mail, Tipo de projeto
-  (opcional), Mensagem. O campo WhatsApp saiu por ser redundante.
+  (opcional), Mensagem. O campo WhatsApp saiu por ser redundante. Em inglês e espanhol há
+  **dois botões**: enviar por e-mail (abre o e-mail do visitante) e por WhatsApp.
 - `/work` = palco 3D de cartões 9:16 flutuando, **só vídeos verticais** (a página filtra
   `format === "9:16"`). Capas do YouTube `oar2.jpg` com fallback maxres/sd/hq.
 - Clientes: logos brancos em `public/clients/`, marquee que não pausa no hover.

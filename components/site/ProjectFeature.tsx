@@ -4,7 +4,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { useCallback, useEffect, useState, type ReactNode } from "react";
 import type { Work } from "@/content/home.config";
-import { COPY } from "@/content/home.config";
 import { ProjectModal } from "@/components/site/ProjectModal";
 import { IconPlay } from "@/components/icons";
 
@@ -34,26 +33,28 @@ function Wrapper({ href, className, children, onOpen }: { href: string; classNam
 }
 
 /** Linha de ficha técnica em rótulo + valor (o "Industry / Style / Tone / Format" da referência). */
-function MetaRow({ work }: { work: Work }) {
+export type WorkLabels = { seeProject: string; category: string; year: string; role: string; close: string };
+
+function MetaRow({ work, labels }: { work: Work; labels: WorkLabels }) {
   return (
     <dl className="pf__row">
       <div>
-        <dt>Categoria</dt>
+        <dt>{labels.category}</dt>
         <dd>{work.category}</dd>
       </div>
       <div>
-        <dt>Ano</dt>
+        <dt>{labels.year}</dt>
         <dd>{work.year}</dd>
       </div>
       <div>
-        <dt>Função</dt>
+        <dt>{labels.role}</dt>
         <dd>{work.roles.join(" · ")}</dd>
       </div>
     </dl>
   );
 }
 
-export function ProjectFeature({ work, index, variant, flip = false }: { work: Work; index: number; variant: Variant; flip?: boolean }) {
+export function ProjectFeature({ work, labels, index, variant, flip = false }: { work: Work; labels: WorkLabels; index: number; variant: Variant; flip?: boolean }) {
   const [hover, setHover] = useState(false);
   const [canHover, setCanHover] = useState(false);
   const [open, setOpen] = useState(false);
@@ -91,7 +92,7 @@ export function ProjectFeature({ work, index, variant, flip = false }: { work: W
             YouTube
           </span>
         )}
-        {(work.projectUrl || work.youtubeId) && <span className="pf__cta">{COPY.seeProject}</span>}
+        {(work.projectUrl || work.youtubeId) && <span className="pf__cta">{labels.seeProject}</span>}
       </div>
     </Wrapper>
   );
@@ -101,7 +102,7 @@ export function ProjectFeature({ work, index, variant, flip = false }: { work: W
     <div className="pf__meta">
       <h3 className="pf__title">{work.title}</h3>
       {work.description && <p className="pf__desc">{work.description}</p>}
-      <MetaRow work={work} />
+      <MetaRow work={work} labels={labels} />
     </div>
   );
 
@@ -119,7 +120,7 @@ export function ProjectFeature({ work, index, variant, flip = false }: { work: W
           {meta}
         </>
       )}
-      {open && work.youtubeId && <ProjectModal work={work} onClose={close} />}
+      {open && work.youtubeId && <ProjectModal work={work} onClose={close} closeLabel={labels.close} />}
     </article>
   );
 }
