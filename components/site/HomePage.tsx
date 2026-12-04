@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { SHOWREEL } from "@/content/home.config";
+import { HAS_SHOWREEL, SHOWREEL } from "@/content/home.config";
 import { getStrings, LOCALES, localePath, type Locale } from "@/content/i18n";
 import { SITE_URL } from "@/lib/config";
 import { Navigation } from "@/components/site/Navigation";
@@ -41,10 +41,10 @@ export function HomePage({ locale }: { locale: Locale }) {
   return (
     <>
       <HtmlLang lang={t.htmlLang} />
-      <Navigation intro locale={locale} path="/" t={t} />
+      <Navigation intro locale={locale} path="/" t={t} showReel={HAS_SHOWREEL} />
       <main id="main">
         <Hero t={t} locale={locale} />
-        <Showreel config={SHOWREEL} t={t} />
+        {HAS_SHOWREEL && <Showreel config={SHOWREEL} t={t} />}
         <SelectedWorks t={t} locale={locale} />
         <About t={t} />
         <Clients t={t} />

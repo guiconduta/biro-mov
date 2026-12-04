@@ -115,21 +115,30 @@ polimento Nguyan). Peças antigas são recuperáveis pelo git, não reintroduzir
   o mesmo gesto do nome, que se abre em volta do rosto. O texto dos pares fica no script.
 - Ordem da Home: Hero → Showreel → Trabalhos → Sobre → Clientes → Como trabalho →
   Por que me escolher → FAQ → Contato.
-- Showreel: o documentário **"Raízes"** (com a Gabi Silva), o meu melhor documentário até aqui
-  (`SHOWREEL` em `content/home.config.ts`, desde 2026-12-04). Arquivo próprio, sem YouTube:
-  `public/videos/raizes.mp4` (versão para web: 1080p H.264, abaixo de 100 MB por causa do limite
-  do GitHub) e capa `raizes-capa.webp` (o quadro da thumb, 2,6s). O original fica no ambiente
-  Vídeos. O "Olá 2026" saiu do site inteiro (comentado em `scripts/build-seed.mjs`).
-- Trabalhos (`FEATURED_WORKS`, hoje 2): o 1º entra em tela cheia de borda a borda, os
-  seguintes em layout assimétrico alternando o lado. Descrição vazia não aparece (nada de
-  placeholder à vista do público).
+- Showreel: **para depois** (meu showreel ainda não está montado). Com `SHOWREEL.provider: null`
+  a seção e o link "Show reel" do menu somem sozinhos (`HAS_SHOWREEL`); o "Role para explorar"
+  do hero leva aos Trabalhos. O "Olá 2026" saiu do site inteiro (comentado em
+  `scripts/build-seed.mjs`).
+- Trabalhos = **grade 2x2 de documentários** (`FEATURED_WORKS`, desde 2026-12-04): Raízes,
+  Yndorfinados, Encerramento do Pátio e Festival de Dança. Cada quadro tem capa, o play do site
+  e ficha (categoria, ano, função); 1 coluna no celular; só um vídeo toca por vez. Os vídeos são
+  **arquivos do site, sem YouTube**, em `public/videos/` (versão para web: 1080p H.264, sempre
+  **abaixo de 100 MB**, o limite do GitHub; capas `*-capa.webp` = quadros do próprio vídeo).
+  Comprimir um vídeo por vez (o PC esquenta). Originais: Raízes no ambiente Vídeos, os outros em
+  `Desktop\Exportado Final` e `E:\Biro.mov\PORTIFÓLIO`. Descrição vazia não aparece.
 - "Como trabalho" = timeline de editor com 6 etapas, **navegada por clique** (clipes, setas
   ‹ ›, teclado, arrastar no celular). Uma tela de altura, **sem rolagem presa** (o sticky
   antigo foi removido a meu pedido). O "monitor" mostra a foto da etapa em tela cheia
   (`photo` e `focus` em `WORKFLOW_DATA`, arquivos em `public/workflow/`), com o texto como
   legenda. Timecode fixo no pé da tela (some no hero e quando o Como trabalho cruza o meio
   da tela).
-- Sobre: dois parágrafos (textos finais meus, 2026-11-20) + foto. O bloco "Criação / Direção / Edição" com rack focus foi
+- **Seções sem linha divisória** entre elas e com espaçamento um pouco mais curto (pedido meu,
+  2026-12-04: "um pouco mais compacto, não tanto"). Não voltar com `border-top` nas seções.
+- Sobre: dois parágrafos (1º trocado em 2026-12-04, textos meus) + **mosaico de 3 fotos**
+  (`ABOUT.photos` em `home.config.ts`): drone em pé ocupando a coluna da esquerda, câmera P&B
+  e loja à direita; no celular as fotos vêm antes do texto. Fotos em `public/branding/`
+  (`sobre-drone.jpg`, `sobre.jpg`, `sobre-loja.webp`), qualidade 90. A `sobre.jpg` (P&B) é um
+  arquivo pequeno: para ficar HD de verdade, preciso mandar o original. O bloco "Criação / Direção / Edição" com rack focus foi
   removido a meu pedido. No fim do Sobre, três números (`STATS` em `home.config.ts`: 300+
   projetos, 1M+ visualizações, 3+ anos) que contam do zero quando entram na tela.
 - FAQ (`FAQ` em `home.config.ts`): 7 perguntas com as minhas respostas (passadas pelo

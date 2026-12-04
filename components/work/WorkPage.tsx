@@ -5,6 +5,7 @@ import { HtmlLang } from "@/components/site/HtmlLang";
 import { alternates } from "@/components/site/HomePage";
 import { WorkStage } from "@/components/work/WorkStage";
 import { getStrings, type Locale } from "@/content/i18n";
+import { HAS_SHOWREEL } from "@/content/home.config";
 import { getLibrary, getCategories, getClients } from "@/lib/catalog";
 
 export function workMetadata(locale: Locale): Metadata {
@@ -25,7 +26,7 @@ export function WorkPage({ locale }: { locale: Locale }) {
   return (
     <>
       <HtmlLang lang={t.htmlLang} />
-      <Navigation locale={locale} path="/work" t={t} />
+      <Navigation locale={locale} path="/work" t={t} showReel={HAS_SHOWREEL} />
       <main id="main">
         <WorkStage videos={videos} categories={getCategories()} clients={clients} heading={t.labels.work} t={t.workPage} />
       </main>

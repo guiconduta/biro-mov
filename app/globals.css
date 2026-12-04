@@ -111,8 +111,7 @@ section[id], [id]:target { scroll-margin-top: 0; }
 
 .section {
   position: relative;
-  padding-block: clamp(80px, 10vw, 116px);
-  border-top: 1px solid var(--hairline);
+  padding-block: clamp(64px, 8vw, 104px);
 }
 
 .eyebrow {

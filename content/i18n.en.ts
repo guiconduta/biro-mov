@@ -7,7 +7,7 @@ export const EN: Strings = {
   meta: { title: "BIRO.MOV — Filmmaker & Editor", description: "Visual content with rhythm and direction.", workTitle: "Work", workDescription: "Work library: social films, commercials, interviews and real estate projects." },
   hero: {
     tagline: ["I turn ideas into", "immersive experiences", "that make your mark on the world."],
-    statement: ["Reimagining life", "through visuals, sound and rhythm."],
+    statement: ["Reimagining life through", "visuals, sound and rhythm."],
     cta: "Start a project",
     scroll: "Scroll to explore",
     figureAlt: "Portrait of Biro",
@@ -15,18 +15,20 @@ export const EN: Strings = {
   nav: { home: "Home", reel: "Showreel", work: "Work", about: "About", how: "How I work", contact: "Contact", menu: "Menu", closeMenu: "Close menu", mainNav: "Main", mobileNav: "Mobile menu", skip: "Skip to content", language: "Language" },
   phoneDisplay: "+55 47 99207-4245",
   labels: { showreel: "SHOWREEL", work: "WORK", clients: "CLIENTS & EXPERIENCE", how: "HOW I WORK", why: "WHY ME", contact: "CONTACT" },
-  reel: { play: "Play showreel", empty: "Showreel placeholder (video not added yet)", title: "Showreel BIRO.mov" },
+  reel: { play: "Play showreel", empty: "Showreel placeholder (video not added yet)", title: "Showreel BIRO.mov", playVideo: "Play" },
   works: {
     seeAll: "See all work", seeProject: "View project", category: "Category", year: "Year", role: "Role", close: "Close",
     items: [
+      { title: "Raízes", category: "Documentary", roles: ["Editor"] },
+      { title: "Yndorfinados", category: "Documentary", roles: ["Editor"] },
       { title: "Encerramento do Pátio", category: "Documentary", roles: ["Editor"] },
       { title: "Joinville Dance Festival", category: "Documentary", roles: ["Editor"] },
     ],
   },
   about: {
     headline: "About",
-    text: "I've been tinkering with video editing software since I was 12. At 14, I truly fell in love with it: I made montages for a gaming community on YouTube, and some of those videos reached 2 million views. More than the numbers, what stayed with me was realizing that I could shape the reality of a video and make people feel something with it.\n\nLife took me down other paths, but my dream brought me back. Today I'm a filmmaker and editor based in Joinville, Brazil, and that's what I look for in every project: building bridges between people and making whoever watches leave a little different from how they arrived.",
-    photoAlt: "Biro shooting with a mirrorless camera",
+    text: "I've been tinkering with video editing software since I was 12. At 14, I truly fell in love with editing on YouTube, and some of my videos reached 2 million views. What struck me most was realizing that I could shape the reality of a video and make people feel something with it.\n\nLife took me down other paths, but my dream brought me back. Today I'm a filmmaker and editor based in Joinville, Brazil, and that's what I look for in every project: building bridges between people and making whoever watches leave a little different from how they arrived.",
+    photoAlts: ["Biro flying a drone in a field", "Biro shooting with a mirrorless camera", "Biro taking photos in a clothing store"],
     stats: ["Projects delivered", "Combined views", "Years shooting & editing"],
   },
   how: {

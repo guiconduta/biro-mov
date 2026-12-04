@@ -9,7 +9,6 @@
  * grava a escolha num cookie e ela passa a valer nas próximas visitas.
  */
 import {
-  ABOUT,
   BRIEF,
   FAQ,
   STATS,
@@ -36,9 +35,9 @@ export type Strings = {
   nav: { home: string; reel: string; work: string; about: string; how: string; contact: string; menu: string; closeMenu: string; mainNav: string; mobileNav: string; skip: string; language: string };
   phoneDisplay: string;
   labels: { showreel: string; work: string; clients: string; how: string; why: string; contact: string };
-  reel: { play: string; empty: string; title: string };
+  reel: { play: string; empty: string; title: string; playVideo: string };
   works: { seeAll: string; seeProject: string; category: string; year: string; role: string; close: string; items: readonly { title: string; category: string; roles: readonly string[] }[] };
-  about: { headline: string; text: string; photoAlt: string; stats: readonly string[] };
+  about: { headline: string; text: string; photoAlts: readonly string[]; stats: readonly string[] };
   how: { prev: string; next: string; todo: string; steps: readonly { title: string; text: string }[] };
   why: { eyebrow: string; title: string; sub: string; items: readonly { title: string; text: string }[] };
   contact: { headline: string; sub: string; whatsapp: string; email: string };
@@ -92,12 +91,15 @@ const PT: Strings = {
   nav: { home: "Início", reel: "Show reel", work: "Trabalhos", about: "Sobre", how: "Como trabalho", contact: "Contato", menu: "Menu", closeMenu: "Fechar menu", mainNav: "Principal", mobileNav: "Menu mobile", skip: "Pular para o conteúdo", language: "Idioma" },
   phoneDisplay: CONTACT.phoneDisplay,
   labels: { showreel: "SHOWREEL", work: "TRABALHOS", clients: "CLIENTES E EXPERIÊNCIAS", how: "COMO TRABALHO", why: WHY_ME.eyebrow, contact: "CONTATO" },
-  reel: { play: "Reproduzir showreel", empty: "Espaço reservado para o showreel (vídeo ainda não adicionado)", title: "Showreel BIRO.mov" },
+  reel: { play: "Reproduzir showreel", empty: "Espaço reservado para o showreel (vídeo ainda não adicionado)", title: "Showreel BIRO.mov", playVideo: "Reproduzir" },
   works: {
     seeAll: COPY.seeAllWorks, seeProject: COPY.seeProject, category: "Categoria", year: "Ano", role: "Função", close: "Fechar",
     items: FEATURED_WORKS.map((w) => ({ title: w.title, category: w.category, roles: w.roles })),
   },
-  about: { headline: SOBRE_HEADLINE, text: SOBRE_TEXT, photoAlt: ABOUT.photoAlt, stats: STATS.map((s) => s.label) },
+  about: {
+    headline: SOBRE_HEADLINE, text: SOBRE_TEXT, stats: STATS.map((s) => s.label),
+    photoAlts: ["Biro pilotando um drone no campo", "Biro filmando com uma câmera mirrorless", "Biro fotografando numa loja de roupas"],
+  },
   how: { prev: "Etapa anterior", next: "Próxima etapa", todo: "[TEXTO DA ETAPA]", steps: WORKFLOW_DATA.map((s) => ({ title: s.title, text: s.text })) },
   why: { eyebrow: WHY_ME.eyebrow, title: WHY_ME.title, sub: WHY_ME.sub, items: WHY_ME.items.map((i) => ({ title: i.title, text: i.text })) },
   contact: { headline: COPY.contactHeadline, sub: COPY.contactSub, whatsapp: "WhatsApp", email: "E-mail" },

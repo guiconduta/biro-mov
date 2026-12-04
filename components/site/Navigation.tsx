@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { CONTACT, mailUrl, telUrl } from "@/content/home.config";
+import { CONTACT, HAS_SHOWREEL, mailUrl, telUrl } from "@/content/home.config";
 import type { Strings } from "@/content/i18n";
 import { LOCALE_COOKIE, LOCALES, localePath, type Locale } from "@/content/locales";
 import { IconClose, IconInstagram, IconMail, IconYoutube } from "@/components/icons";
@@ -24,12 +24,12 @@ function NavColumn({ links, onClick }: { links: readonly NavLink[]; onClick?: ()
 }
 
 /** Os links do menu, na ordem da Home, no idioma da página ("/#sobre", "/en#sobre"...). */
-function navLinks(t: Strings, locale: Locale): NavLink[] {
+function navLinks(t: Strings, locale: Locale, showReel: boolean): NavLink[] {
   const home = localePath(locale);
   const n = t.nav;
   return [
     { label: n.home, href: `${home}#inicio` },
-    { label: n.reel, href: `${home}#showreel` },
+    ...(showReel ? [{ label: n.reel, href: `${home}#showreel` }] : []),
     { label: n.work, href: `${home}#trabalhos` },
     { label: n.about, href: `${home}#sobre` },
     { label: n.how, href: `${home}#como-trabalho` },
@@ -93,14 +93,17 @@ export function Navigation({
   locale = "pt",
   path = "/",
   t,
+  showReel = HAS_SHOWREEL,
 }: {
   intro?: boolean;
   locale?: Locale;
   /** a página atual sem o prefixo do idioma ("/" ou "/work"), para o seletor de idioma */
   path?: string;
   t: Strings;
+  /** sem showreel publicado, o link some do menu */
+  showReel?: boolean;
 }) {
-  const links = navLinks(t, locale);
+  const links = navLinks(t, locale, showReel);
   const [hidden, setHidden] = useState(false);
   const [open, setOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);

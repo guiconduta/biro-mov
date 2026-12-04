@@ -95,66 +95,104 @@ export type ShowreelConfig = {
 };
 
 export const SHOWREEL: ShowreelConfig = {
-  // "Raízes" (documentário gastronômico com a Gabi Silva) — o meu melhor documentário até aqui.
-  // Arquivo próprio no site (sem YouTube): versão para web em public/videos, ~1080p.
-  provider: "file",
-  videoUrl: "/videos/raizes.mp4",
+  // para depois (pedido em 2026-12-04): sem vídeo, a seção Showreel e o link do menu não aparecem.
+  // Quando o showreel ficar pronto: provider "file", videoUrl "/videos/showreel.mp4" e poster.
+  provider: null,
+  videoUrl: "",
   vimeoId: "",
   youtubeId: "",
-  poster: "/videos/raizes-capa.webp", // quadro de abertura (título RAÍZES), sem legenda por cima
+  poster: "",
   previewUrl: "",
 };
+
+/** há showreel para mostrar? (sem ele, a Home pula a seção e o menu tira o link) */
+export const HAS_SHOWREEL =
+  (SHOWREEL.provider === "file" && !!SHOWREEL.videoUrl) ||
+  (SHOWREEL.provider === "vimeo" && !!SHOWREEL.vimeoId) ||
+  (SHOWREEL.provider === "youtube" && !!SHOWREEL.youtubeId);
 
 /* ------------------------------------------------- trabalhos em destaque */
 export type Work = {
   title: string;
-  description?: string; // 1-2 frases sobre o projeto (vazio = placeholder)
+  description?: string; // 1-2 frases sobre o projeto (vazio = não aparece)
   category: string;
   year: string;
   roles: string[];
-  poster: string; // imagem grande (vazio = placeholder)
+  poster: string; // capa (quadro do próprio vídeo, em public/videos)
+  /** arquivo próprio do site (sem YouTube): toca ali mesmo, no player do site */
+  videoUrl?: string;
   videoPreview: string; // loop curto mudo p/ hover (opcional)
-  projectUrl: string; // vazio = card sem link (sem youtubeId, abre este link)
-  youtubeId?: string; // com ID: o clique abre o vídeo numa tela dentro do site
+  projectUrl: string; // vazio = sem link externo
+  youtubeId?: string; // sem videoUrl: o clique abre o vídeo do YouTube numa tela dentro do site
   aspect?: "16:9" | "9:16"; // formato do vídeo (padrão 16:9)
 };
 
-// o 1º entra em tela cheia, os seguintes alternam o lado da foto. ("Olá 2026" está no Showreel.)
+/**
+ * Grade 2x2 de documentários (pedido em 2026-12-04): os 4 vídeos são arquivos do site, versão para
+ * web (1080p, abaixo de 100 MB) em public/videos. Os originais ficam no disco / no ambiente Vídeos.
+ * A ordem aqui é a ordem na grade.
+ */
 export const FEATURED_WORKS: Work[] = [
+  {
+    title: "Raízes",
+    category: "Documental",
+    year: "2026",
+    roles: ["Editor"],
+    poster: "/videos/raizes-capa.webp",
+    videoUrl: "/videos/raizes.mp4",
+    videoPreview: "",
+    projectUrl: "",
+  },
+  {
+    title: "Yndorfinados",
+    category: "Documental",
+    year: "2026",
+    roles: ["Editor"],
+    poster: "/videos/yndorfinados-capa.webp",
+    videoUrl: "/videos/yndorfinados.mp4",
+    videoPreview: "",
+    projectUrl: "",
+  },
   {
     title: "Encerramento do Pátio",
     category: "Documental",
     year: "2025",
     roles: ["Editor"],
-    poster: "https://i.ytimg.com/vi/JRONQF6-Mlw/maxresdefault.jpg?v=20260922", // capa automática do YouTube (?v= força o cache a buscar de novo quando a capa mudar no canal)
+    poster: "/videos/patio-capa.webp",
+    videoUrl: "/videos/patio.mp4",
     videoPreview: "",
     projectUrl: "https://www.youtube.com/watch?v=JRONQF6-Mlw",
-    youtubeId: "JRONQF6-Mlw",
   },
   {
     title: "Festival de Dança Joinville",
     category: "Documental",
     year: "2026",
     roles: ["Editor"],
-    poster: "https://i.ytimg.com/vi/hWx64S44OUY/maxresdefault.jpg?v=20260922", // capa automática do YouTube (?v= força o cache a buscar de novo quando a capa mudar no canal)
+    poster: "/videos/festival-danca-capa.webp",
+    videoUrl: "/videos/festival-danca.mp4",
     videoPreview: "",
     projectUrl: "https://www.youtube.com/watch?v=hWx64S44OUY",
-    youtubeId: "hWx64S44OUY",
   },
 ];
 
 /* ----------------------------------------------------------------- sobre */
 export const SOBRE_HEADLINE = "Sobre"; // headline grande (definido pelo autor)
 // texto pessoal — separe parágrafos com linha em branco
-export const SOBRE_TEXT = `Mexo com editores de vídeo desde os 12 anos. Aos 14, me apaixonei de verdade: fazia montagens para uma comunidade de games no YouTube, e alguns vídeos chegaram a 2 milhões de visualizações. Mais do que os números, o que me marcou foi perceber que dava para moldar a realidade de um vídeo e fazer as pessoas sentirem alguma coisa com ele.
+export const SOBRE_TEXT = `Mexo com editores de vídeo desde os 12 anos. Aos 14, me apaixonei de verdade pela edição dentro do YouTube, e alguns vídeos chegaram a 2 milhões de visualizações. O mais impactante foi perceber que dava para moldar a realidade de um vídeo e fazer as pessoas sentirem alguma coisa com ele.
 
 A vida me levou para outros caminhos, mas o meu sonho me trouxe de volta. Hoje sou filmmaker e editor em Joinville e região, e é isso que eu busco em cada projeto: criar pontes entre as pessoas e fazer com que quem assiste saia um pouco diferente de como chegou.`;
 
+/**
+ * Fotos do Sobre, em mosaico: a 1ª (em pé) ocupa a coluna da esquerda inteira; as outras duas
+ * ficam empilhadas à direita. Fotos minhas, sem alteração de rosto; servidas em alta qualidade.
+ * O texto alternativo de cada foto (para leitores de tela) fica em content/i18n*.ts.
+ */
 export const ABOUT = {
-  photo: "/branding/sobre.jpg",
-  photoAlt: "Biro filmando com uma câmera mirrorless",
-  photoWidth: 2000,
-  photoHeight: 1335,
+  photos: [
+    { src: "/branding/sobre-drone.jpg", width: 1125, height: 1500, focus: "55% 50%" },
+    { src: "/branding/sobre.jpg", width: 2000, height: 1335, focus: "52% 40%" },
+    { src: "/branding/sobre-loja.webp", width: 2000, height: 1335, focus: "62% 40%" },
+  ],
 } as const;
 
 /**

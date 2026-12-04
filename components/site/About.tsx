@@ -39,17 +39,24 @@ export function About({ t }: { t: Strings }) {
           </Reveal>
         </div>
 
-        <Reveal className="about__photo-wrap" delay={150} mode="wipe">
-          <div className="about__photo">
-            <Image
-              src={ABOUT.photo}
-              alt={t.about.photoAlt}
-              width={ABOUT.photoWidth}
-              height={ABOUT.photoHeight}
-              sizes="(min-width: 900px) 44vw, 100vw"
-            />
-          </div>
-        </Reveal>
+        {/* mosaico: a foto em pé à esquerda, as duas deitadas empilhadas à direita */}
+        <div className="about__photos">
+          {ABOUT.photos.map((p, i) => (
+            <Reveal key={p.src} className={`about__photo-wrap about__photo-wrap--${i}`} delay={150 + i * 120} mode="wipe">
+              <div className="about__photo">
+                <Image
+                  src={p.src}
+                  alt={t.about.photoAlts[i] ?? ""}
+                  width={p.width}
+                  height={p.height}
+                  quality={90}
+                  sizes={i === 0 ? "(min-width: 900px) 24vw, 50vw" : "(min-width: 900px) 22vw, 50vw"}
+                  style={{ objectPosition: p.focus }}
+                />
+              </div>
+            </Reveal>
+          ))}
+        </div>
       </div>
 
       {/* a história acima, a prova embaixo: projetos, visualizações e anos */}

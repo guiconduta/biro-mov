@@ -15,18 +15,20 @@ export const ES: Strings = {
   nav: { home: "Inicio", reel: "Showreel", work: "Trabajos", about: "Sobre mí", how: "Cómo trabajo", contact: "Contacto", menu: "Menú", closeMenu: "Cerrar menú", mainNav: "Principal", mobileNav: "Menú móvil", skip: "Saltar al contenido", language: "Idioma" },
   phoneDisplay: "+55 47 99207-4245",
   labels: { showreel: "SHOWREEL", work: "TRABAJOS", clients: "CLIENTES Y EXPERIENCIAS", how: "CÓMO TRABAJO", why: "POR QUÉ YO", contact: "CONTACTO" },
-  reel: { play: "Reproducir showreel", empty: "Espacio reservado para el showreel (video aún no agregado)", title: "Showreel BIRO.mov" },
+  reel: { play: "Reproducir showreel", empty: "Espacio reservado para el showreel (video aún no agregado)", title: "Showreel BIRO.mov", playVideo: "Reproducir" },
   works: {
     seeAll: "Ver todos los trabajos", seeProject: "Ver proyecto", category: "Categoría", year: "Año", role: "Rol", close: "Cerrar",
     items: [
+      { title: "Raízes", category: "Documental", roles: ["Editor"] },
+      { title: "Yndorfinados", category: "Documental", roles: ["Editor"] },
       { title: "Encerramento do Pátio", category: "Documental", roles: ["Editor"] },
       { title: "Festival de Danza de Joinville", category: "Documental", roles: ["Editor"] },
     ],
   },
   about: {
     headline: "Sobre mí",
-    text: "Uso programas de edición de video desde los 12 años. A los 14 me enamoré de verdad: hacía montajes para una comunidad de videojuegos en YouTube, y algunos videos llegaron a 2 millones de visualizaciones. Más que los números, lo que me marcó fue darme cuenta de que podía moldear la realidad de un video y hacer que la gente sintiera algo con él.\n\nLa vida me llevó por otros caminos, pero mi sueño me trajo de vuelta. Hoy soy filmmaker y editor en Joinville, Brasil, y eso es lo que busco en cada proyecto: crear puentes entre las personas y hacer que quien mira se vaya un poco distinto de como llegó.",
-    photoAlt: "Biro filmando con una cámara mirrorless",
+    text: "Uso programas de edición de video desde los 12 años. A los 14 me enamoré de verdad de la edición en YouTube, y algunos videos llegaron a 2 millones de visualizaciones. Lo que más me impactó fue darme cuenta de que podía moldear la realidad de un video y hacer que la gente sintiera algo con él.\n\nLa vida me llevó por otros caminos, pero mi sueño me trajo de vuelta. Hoy soy filmmaker y editor en Joinville, Brasil, y eso es lo que busco en cada proyecto: crear puentes entre las personas y hacer que quien mira se vaya un poco distinto de como llegó.",
+    photoAlts: ["Biro volando un dron en el campo", "Biro filmando con una cámara mirrorless", "Biro fotografiando en una tienda de ropa"],
     stats: ["Proyectos entregados", "Visualizaciones sumadas", "Años filmando y editando"],
   },
   how: {

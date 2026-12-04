@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { HERO } from "@/content/home.config";
+import { HAS_SHOWREEL, HERO } from "@/content/home.config";
 import type { Locale, Strings } from "@/content/i18n";
 import { HeroParallax } from "@/components/ui/HeroParallax";
 import { Magnetic } from "@/components/ui/Magnetic";
@@ -104,7 +104,8 @@ export function Hero({ t, locale }: { t: Strings; locale: Locale }) {
         </Magnetic>
       </div>
 
-      <a href="#showreel" className="hero__scroll">
+      {/* "role para explorar" leva à próxima seção (o showreel, quando existir; senão os trabalhos) */}
+      <a href={HAS_SHOWREEL ? "#showreel" : "#trabalhos"} className="hero__scroll">
         <IconMouse size={22} />
         <span>{t.hero.scroll}</span>
       </a>
