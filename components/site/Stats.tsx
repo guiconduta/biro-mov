@@ -6,8 +6,10 @@ import type { Stat } from "@/content/home.config";
 /** 300 → "300" · 1 + "M" → "1M" · na contagem, 0,4 + "M" → "400K" (o número "cresce" de verdade). */
 function format(n: number, unit?: string) {
   if (unit === "M") {
-    if (n >= 1) return `${Number.isInteger(n) ? n : n.toFixed(1)}M`;
-    return `${Math.round(n * 1000)}K`;
+    // perto do fim (0,9996 arredondaria para "1000K") já mostra "1M": a contagem nunca passa por "1000K"
+    const k = Math.round(n * 1000);
+    if (k >= 1000) return `${Number.isInteger(n) || Math.round(n * 10) % 10 === 0 ? Math.round(n) : n.toFixed(1)}M`;
+    return `${k}K`;
   }
   return String(Math.round(n));
 }

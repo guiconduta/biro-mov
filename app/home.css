@@ -523,6 +523,9 @@ button.pf__media-link { width: 100%; padding: 0; border: 0; background: none; fo
 .stats__plus { color: var(--phthalo-lit); font-weight: 300; margin-left: 0.02em; }
 /* algarismos de largura fixa só durante a contagem (não tremem); no final, espaçamento natural ("1M" sem buraco) */
 .stats[data-done] .stats__n { font-variant-numeric: normal; }
+/* desfoque leve enquanto conta (só 3 números pequenos, não pesa); some ao parar no valor final */
+.stats__n { transition: filter 0.5s var(--ease); }
+.stats:not([data-done]) .stats__n { filter: blur(1.5px); }
 .stats__label { font-size: clamp(13px, 1.05vw, 16px); font-weight: 400; color: var(--text-dim); line-height: 1.4; }
 @media (max-width: 620px) {
   .stats__item { padding-inline: 10px; }

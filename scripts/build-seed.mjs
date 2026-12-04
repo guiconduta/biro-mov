@@ -99,7 +99,7 @@ const rows = [
   [6, "2XYcwD68WMk", "Reel Simples - Gabi, Lambari Promo", 33, "gabi-silva", "social-films", "gabi-reels", "e"],
   [7, "JRONQF6-Mlw", "Edição - Encerramento Pátio (Gabi Silva)", 188, "gabi-silva", "social-films", "gabi-reels", "e"],
   [8, "Yz2bun3uItk", "Edição - Lambari Bar (Gabi Silva)", 135, "gabi-silva", "social-films", "gabi-reels", "e"],
-  [9, "Tzgx0OJyYv0", "Edição - Ano Novo 2026 (Gabi Silva)", 56, "gabi-silva", "social-films", "gabi-reels", "e"],
+  // [9, "Tzgx0OJyYv0", "Edição - Ano Novo 2026 (Gabi Silva)", ...] — removido do site a pedido (2026-12-04)
 
   [10, "Vl_NwqHcIoM", "Edição - Guilherme Matilha (Agitação Reels 04)", 0, "guilherme-matilha", "social-films", "gm-agitacao-reels", "e"],
   [11, "8YtCu80kCHc", "Agitação Reels — Guilherme Matilha (título a confirmar)", 0, "guilherme-matilha", "social-films", "gm-agitacao-reels", "e"],

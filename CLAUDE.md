@@ -115,8 +115,11 @@ polimento Nguyan). Peças antigas são recuperáveis pelo git, não reintroduzir
   o mesmo gesto do nome, que se abre em volta do rosto. O texto dos pares fica no script.
 - Ordem da Home: Hero → Showreel → Trabalhos → Sobre → Clientes → Como trabalho →
   Por que me escolher → FAQ → Contato.
-- Showreel: **provisório** com o vídeo "Olá 2026" (`SHOWREEL` em `content/home.config.ts`),
-  até o showreel oficial ficar pronto. Por isso o "Olá 2026" não está na lista de Trabalhos.
+- Showreel: o documentário **"Raízes"** (com a Gabi Silva), o meu melhor documentário até aqui
+  (`SHOWREEL` em `content/home.config.ts`, desde 2026-12-04). Arquivo próprio, sem YouTube:
+  `public/videos/raizes.mp4` (versão para web: 1080p H.264, abaixo de 100 MB por causa do limite
+  do GitHub) e capa `raizes-capa.webp` (o quadro da thumb, 2,6s). O original fica no ambiente
+  Vídeos. O "Olá 2026" saiu do site inteiro (comentado em `scripts/build-seed.mjs`).
 - Trabalhos (`FEATURED_WORKS`, hoje 2): o 1º entra em tela cheia de borda a borda, os
   seguintes em layout assimétrico alternando o lado. Descrição vazia não aparece (nada de
   placeholder à vista do público).
@@ -158,7 +161,7 @@ botão de som / qualquer áudio no site.
 
 ## 7. Pendências
 
-- **Minhas (conteúdo):** showreel oficial (hoje o "Olá 2026" segura o lugar), foto da etapa
+- **Minhas (conteúdo):** foto da etapa
   Pré-produção do Como trabalho, descrições dos trabalhos, escolha dos trabalhos e de quais
   vídeos entram no `/work`, títulos "a confirmar",
   categorias em inglês, cliente dos vídeos imobiliários avulsos, logo em vetor.

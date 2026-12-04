@@ -184,29 +184,6 @@
     "status": "published"
   },
   {
-    "id": "v09",
-    "youtubeId": "Tzgx0OJyYv0",
-    "url": "https://www.youtube.com/watch?v=Tzgx0OJyYv0",
-    "title": "Edição - Ano Novo 2026 (Gabi Silva)",
-    "description": "",
-    "poster": null,
-    "thumbnail": "https://i.ytimg.com/vi/Tzgx0OJyYv0/hqdefault.jpg",
-    "clientId": "gabi-silva",
-    "projectId": "gabi-reels",
-    "category": "social-films",
-    "format": "9:16",
-    "durationSec": 56,
-    "tags": [],
-    "role": [
-      "edição"
-    ],
-    "tier": "portfolio",
-    "grade": null,
-    "featured": false,
-    "order": 9,
-    "status": "published"
-  },
-  {
     "id": "v10",
     "youtubeId": "Vl_NwqHcIoM",
     "url": "https://www.youtube.com/watch?v=Vl_NwqHcIoM",

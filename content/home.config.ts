@@ -95,12 +95,13 @@ export type ShowreelConfig = {
 };
 
 export const SHOWREEL: ShowreelConfig = {
-  // provisório: o "Olá 2026" ocupa o lugar até o showreel oficial ficar pronto (troque o youtubeId)
-  provider: "youtube",
-  videoUrl: "",
+  // "Raízes" (documentário gastronômico com a Gabi Silva) — o meu melhor documentário até aqui.
+  // Arquivo próprio no site (sem YouTube): versão para web em public/videos, ~1080p.
+  provider: "file",
+  videoUrl: "/videos/raizes.mp4",
   vimeoId: "",
-  youtubeId: "Tzgx0OJyYv0",
-  poster: "https://i.ytimg.com/vi/Tzgx0OJyYv0/maxres1.jpg", // quadro automático do YouTube; troque por imagem própria se quiser
+  youtubeId: "",
+  poster: "/videos/raizes-capa.webp", // quadro de abertura (título RAÍZES), sem legenda por cima
   previewUrl: "",
 };
 
