@@ -1,51 +1,58 @@
 [
   {
-    "id": "social-films",
-    "label": "Social Films",
-    "description": "Peças verticais para redes, foco em narrativa e ritmo.",
+    "id": "commercial-sales",
+    "label": "Comerciais",
+    "description": "Cobertura de eventos, ambientes comerciais e serviços acontecendo de verdade, gravados no local. Sem narração: só captação, storytelling e edição.",
     "order": 1,
     "visible": true
   },
   {
-    "id": "commercial-sales",
-    "label": "Commercial / Sales",
-    "description": "Peça com objetivo comercial direto — anúncio, VSL, lançamento.",
+    "id": "brand-institutional",
+    "label": "Marca / Institucional",
+    "description": "Vídeos com roteiro sobre o serviço que você oferece e o problema que ele resolve. Aqui o roteiro é para explicar, não necessariamente para contar uma história.",
     "order": 2,
     "visible": true
   },
   {
-    "id": "brand-institutional",
-    "label": "Brand / Institutional",
-    "description": "Filme de marca, institucional, cultura, manifesto.",
+    "id": "social-films",
+    "label": "Histórias de vida",
+    "description": "A sua história, ou um momento especial que você quer compartilhar. Eu gravo esse momento e construo a narrativa em cima dele.",
     "order": 3,
     "visible": true
   },
   {
     "id": "interviews",
-    "label": "Interviews",
-    "description": "Depoimento, entrevista, documental de personagem.",
+    "label": "Entrevistas",
+    "description": "Um jeito simples de gravar entrevistas longas, sobre qualquer assunto. Os vídeos promocionais feitos a partir delas também entram aqui.",
     "order": 4,
     "visible": true
   },
   {
     "id": "real-estate-architecture",
-    "label": "Real Estate / Architecture",
-    "description": "Imóvel, arquitetura, empreendimento.",
+    "label": "Imobiliário",
+    "description": "Para corretores, imobiliárias e construtoras. O imóvel aparece com espaço, luz e acabamento no ritmo certo, para quem assiste já se imaginar ali dentro.",
     "order": 5,
+    "visible": true
+  },
+  {
+    "id": "reels-virais",
+    "label": "Reels virais",
+    "description": "Vídeos curtos, em pé ou deitados, quase sempre com alguém falando para a câmera. Roteiro escrito para prender, cenas que mudam o tempo todo e efeitos sonoros, pensados para viralizar.",
+    "order": 6,
     "visible": true
   },
   {
     "id": "automotive",
     "label": "Automotivo",
-    "description": "Carros — PPF, detailing, apresentação.",
-    "order": 6,
+    "description": "Para quem trabalha com carros. O vídeo mostra o cuidado com o carro e o resultado final, e deixa à vista o valor que existe no serviço.",
+    "order": 7,
     "visible": true
   },
   {
     "id": "special-projects",
-    "label": "Special Projects",
-    "description": "Fora das caixas acima — curso, experimental, autoral.",
-    "order": 7,
-    "visible": true
+    "label": "Projetos especiais",
+    "description": "Fora das caixas acima: curso, experimental, autoral.",
+    "order": 8,
+    "visible": false
   }
 ]

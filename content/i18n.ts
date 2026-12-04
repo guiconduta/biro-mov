@@ -76,7 +76,7 @@ export type Strings = {
   };
   footer: { email: string };
   timecodeHome: string;
-  workPage: { all: string; categoryGroup: string; queue: string; videos: string; category: string; role: string; duration: string; format: string; prev: string; next: string; position: string; play: string; goTo: string; roles: Readonly<Record<string, string>>; categories: Readonly<Record<string, string>> };
+  workPage: { all: string; categoryGroup: string; queue: string; videos: string; category: string; role: string; duration: string; format: string; prev: string; next: string; position: string; play: string; goTo: string; roles: Readonly<Record<string, string>>; categories: Readonly<Record<string, string>>; catInfo: Readonly<Record<string, string>>; allInfo: string; prevCat: string; nextCat: string };
 };
 
 const PT: Strings = {
@@ -122,7 +122,8 @@ const PT: Strings = {
   workPage: {
     all: "Todas", categoryGroup: "Categoria", queue: "Fila de vídeos", videos: "Vídeos", category: "Categoria", role: "Função", duration: "Duração", format: "Formato",
     prev: "Vídeo anterior", next: "Próximo vídeo", position: "Posição na fila de vídeos", play: "Reproduzir", goTo: "Ir para",
-    roles: {}, categories: {},
+    roles: {}, categories: {}, catInfo: {},
+    allInfo: "Todos os trabalhos juntos, de todas as categorias.", prevCat: "Categoria anterior", nextCat: "Próxima categoria",
   },
 };
 

@@ -25,14 +25,18 @@ const write = (name, data, { keepIfExists = false } = {}) => {
 
 /* ---------- categorias ---------- */
 const categories = [
-  ["social-films", "Social Films", "Peças verticais para redes, foco em narrativa e ritmo."],
-  ["commercial-sales", "Commercial / Sales", "Peça com objetivo comercial direto — anúncio, VSL, lançamento."],
-  ["brand-institutional", "Brand / Institutional", "Filme de marca, institucional, cultura, manifesto."],
-  ["interviews", "Interviews", "Depoimento, entrevista, documental de personagem."],
-  ["real-estate-architecture", "Real Estate / Architecture", "Imóvel, arquitetura, empreendimento."],
-  ["automotive", "Automotivo", "Carros — PPF, detailing, apresentação."],
-  ["special-projects", "Special Projects", "Fora das caixas acima — curso, experimental, autoral."],
-].map(([id, label, description], i) => ({ id, label, description, order: i + 1, visible: true }));
+  // ordem da roleta em /work (o "Todas" entra sozinho no fim). Rótulo e descrição aqui = português;
+  // inglês e espanhol ficam em content/i18n.en.ts e i18n.es.ts (workPage.categories / catInfo).
+  ["commercial-sales", "Comerciais", "Cobertura de eventos, ambientes comerciais e serviços acontecendo de verdade, gravados no local. Sem narração: só captação, storytelling e edição."],
+  ["brand-institutional", "Marca / Institucional", "Vídeos com roteiro sobre o serviço que você oferece e o problema que ele resolve. Aqui o roteiro é para explicar, não necessariamente para contar uma história."],
+  ["social-films", "Histórias de vida", "A sua história, ou um momento especial que você quer compartilhar. Eu gravo esse momento e construo a narrativa em cima dele."],
+  ["interviews", "Entrevistas", "Um jeito simples de gravar entrevistas longas, sobre qualquer assunto. Os vídeos promocionais feitos a partir delas também entram aqui."],
+  ["real-estate-architecture", "Imobiliário", "Para corretores, imobiliárias e construtoras. O imóvel aparece com espaço, luz e acabamento no ritmo certo, para quem assiste já se imaginar ali dentro."],
+  ["reels-virais", "Reels virais", "Vídeos curtos, em pé ou deitados, quase sempre com alguém falando para a câmera. Roteiro escrito para prender, cenas que mudam o tempo todo e efeitos sonoros, pensados para viralizar."],
+  ["automotive", "Automotivo", "Para quem trabalha com carros. O vídeo mostra o cuidado com o carro e o resultado final, e deixa à vista o valor que existe no serviço."],
+  // fora da roleta (o vídeo dela só aparece em "Todas")
+  ["special-projects", "Projetos especiais", "Fora das caixas acima: curso, experimental, autoral.", false],
+].map(([id, label, description, visible = true], i) => ({ id, label, description, order: i + 1, visible }));
 
 /* ---------- clientes ---------- */
 const clients = [
@@ -101,10 +105,10 @@ const rows = [
   [8, "Yz2bun3uItk", "Edição - Lambari Bar (Gabi Silva)", 135, "gabi-silva", "social-films", "gabi-reels", "e"],
   // [9, "Tzgx0OJyYv0", "Edição - Ano Novo 2026 (Gabi Silva)", ...] — removido do site a pedido (2026-12-04)
 
-  [10, "Vl_NwqHcIoM", "Edição - Guilherme Matilha (Agitação Reels 04)", 0, "guilherme-matilha", "social-films", "gm-agitacao-reels", "e"],
-  [11, "8YtCu80kCHc", "Agitação Reels — Guilherme Matilha (título a confirmar)", 0, "guilherme-matilha", "social-films", "gm-agitacao-reels", "e"],
-  [12, "jVQWTvj-Upk", "Agitação Reels — Guilherme Matilha (título a confirmar)", 0, "guilherme-matilha", "social-films", "gm-agitacao-reels", "e"],
-  [13, "hjTAhYNV8ZE", "Agitação Reels — Guilherme Matilha (título a confirmar)", 0, "guilherme-matilha", "social-films", "gm-agitacao-reels", "e"],
+  [10, "Vl_NwqHcIoM", "Edição - Guilherme Matilha (Agitação Reels 04)", 0, "guilherme-matilha", "reels-virais", "gm-agitacao-reels", "e"],
+  [11, "8YtCu80kCHc", "Edição - Guilherme Matilha (Potinho Reels 01)", 0, "guilherme-matilha", "reels-virais", "gm-agitacao-reels", "e"],
+  [12, "jVQWTvj-Upk", "Edição - Guilherme Matilha (Pitbull Reels 03)", 0, "guilherme-matilha", "reels-virais", "gm-agitacao-reels", "e"],
+  [13, "hjTAhYNV8ZE", "Edição - Guilherme Matilha (Oportunista Reels 02)", 0, "guilherme-matilha", "reels-virais", "gm-agitacao-reels", "e"],
 
   [14, "t-RBJg0dyN0", "Reel Elaborado - Tábua Cronológica da Bíblia v1", 40, "tabua-cronologica", "social-films", "tabua-reels", "de"],
   [15, "0A6YwPXvsZc", "Reel Elaborado - Tábua Cronológica da Bíblia v2", 50, "tabua-cronologica", "social-films", "tabua-reels", "de"],

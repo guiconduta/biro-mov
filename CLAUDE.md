@@ -156,7 +156,17 @@ polimento Nguyan). Peças antigas são recuperáveis pelo git, não reintroduzir
   Envia por WhatsApp com a mensagem já organizada; em inglês e espanhol há também enviar por
   e-mail.
 - `/work` = palco 3D de cartões 9:16 flutuando, **só vídeos verticais** (a página filtra
-  `format === "9:16"`). Capas do YouTube `oar2.jpg` com fallback maxres/sd/hq.
+  `format === "9:16"`).
+  No topo, **roleta de categorias** (2026-12-04, pedido meu): título da vez grande no centro, os
+  vizinhos menores girando para os lados (setas, clique, arrastar), e embaixo uma explicação de até
+  duas linhas do que é aquele tipo de vídeo. Ordem: Comerciais, Marca / Institucional, Histórias de
+  vida, Entrevistas, Imobiliário, Reels virais, Automotivo e **Todas por último**; a página abre em
+  Comerciais. Ordem, nomes e explicações em português ficam em `scripts/build-seed.mjs` (gera
+  `content/categories.json`); inglês e espanhol em `workPage.categories`/`catInfo` de
+  `i18n.en.ts`/`i18n.es.ts`. Categoria sem vídeo não aparece na roleta. Reels virais = os reels do Guima
+  (cadastrado como cliente "Guilherme Matilha");
+  "Projetos especiais" saiu da roleta e o vídeo dela só aparece em Todas. A separação dos vídeos
+  por categoria é minha, feita à mão. Capas do YouTube `oar2.jpg` com fallback maxres/sd/hq.
 - Clientes: logos brancos em `public/clients/`, marquee que não pausa no hover.
 - Contatos: WhatsApp, e-mail e YouTube (sem Vimeo).
 - Opções selecionáveis (navegação, redes, telefone, chips, links de CTA) usam o

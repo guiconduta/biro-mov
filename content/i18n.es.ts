@@ -102,6 +102,16 @@ export const ES: Strings = {
     all: "Todas", categoryGroup: "Categoría", queue: "Fila de videos", videos: "Videos", category: "Categoría", role: "Rol", duration: "Duración", format: "Formato",
     prev: "Video anterior", next: "Siguiente video", position: "Posición en la fila de videos", play: "Reproducir", goTo: "Ir a",
     roles: {"edição": "Edición", "direção": "Dirección"},
-    categories: {"social-films": "Videos para redes", "commercial-sales": "Comercial / Ventas", "brand-institutional": "Marca / Institucional", "interviews": "Entrevistas", "real-estate-architecture": "Inmobiliario / Arquitectura", "automotive": "Automotriz", "special-projects": "Proyectos especiales"},
+    categories: {"commercial-sales": "Comerciales", "brand-institutional": "Marca / Institucional", "social-films": "Historias de vida", "interviews": "Entrevistas", "real-estate-architecture": "Inmobiliario", "reels-virais": "Reels virales", "automotive": "Automotriz", "special-projects": "Proyectos especiales"},
+    catInfo: {
+      "commercial-sales": "Cobertura de eventos, espacios comerciales y servicios en plena acción, grabados en el lugar. Sin narración: solo grabación, storytelling y edición.",
+      "brand-institutional": "Videos con guion sobre el servicio que ofreces y el problema que resuelve. Aquí el guion sirve para explicar, no necesariamente para contar una historia.",
+      "social-films": "Tu historia, o un momento especial que quieres compartir. Yo grabo ese momento y construyo la narrativa a partir de él.",
+      "interviews": "Una forma sencilla de grabar entrevistas largas sobre cualquier tema. Los videos promocionales que salen de ellas también están aquí.",
+      "real-estate-architecture": "Para agentes, inmobiliarias y constructoras. El inmueble aparece con espacio, luz y acabados al ritmo justo, para que quien lo ve ya se imagine adentro.",
+      "reels-virais": "Videos cortos, verticales u horizontales, casi siempre con alguien hablando a cámara. Guion escrito para atrapar, cambios de escena constantes y efectos de sonido, pensados para hacerse virales.",
+      "automotive": "Para quienes trabajan con autos. El video muestra el cuidado del auto y el resultado final, y deja a la vista el valor del servicio.",
+    },
+    allInfo: "Todos los trabajos juntos, de todas las categorías.", prevCat: "Categoría anterior", nextCat: "Categoría siguiente",
   },
 };

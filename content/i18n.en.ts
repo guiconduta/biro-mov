@@ -102,6 +102,16 @@ export const EN: Strings = {
     all: "All", categoryGroup: "Category", queue: "Video queue", videos: "Videos", category: "Category", role: "Role", duration: "Duration", format: "Format",
     prev: "Previous video", next: "Next video", position: "Position in the video queue", play: "Play", goTo: "Go to",
     roles: {"edição": "Editing", "direção": "Direction"},
-    categories: {"automotive": "Automotive"},
+    categories: {"commercial-sales": "Commercial Ads", "brand-institutional": "Brand / Institutional", "social-films": "Social Films", "interviews": "Interviews", "real-estate-architecture": "Real Estate", "reels-virais": "Viral Reels", "automotive": "Automotive", "special-projects": "Special Projects"},
+    catInfo: {
+      "commercial-sales": "Event coverage, commercial spaces and services happening for real, shot on location. No narration: just footage, storytelling and editing.",
+      "brand-institutional": "Scripted videos about the service you offer and the problem it solves. Here the script is there to explain, not necessarily to tell a story.",
+      "social-films": "Your story, or a special moment you want to share. I film that moment and build the narrative around it.",
+      "interviews": "A simple way to film long interviews on any topic. The promo videos cut from them also live here.",
+      "real-estate-architecture": "For agents, agencies and developers. The property shows up with space, light and finishes at the right pace, so viewers can already picture themselves inside.",
+      "reels-virais": "Short videos, vertical or horizontal, usually someone talking to the camera. Scripts written to hook, constant scene changes and sound effects, all built to go viral.",
+      "automotive": "For people who work with cars. The video shows the care that goes into the car and the final result, and makes the value of the service visible.",
+    },
+    allInfo: "Every project together, across all categories.", prevCat: "Previous category", nextCat: "Next category",
   },
 };

@@ -39,11 +39,21 @@ function place(o: number) {
   return { x: s * 2.2, z: -600, ry: -s * 50, sc: 0.7, op: 0 };
 }
 
+/** "Todas" fica no fim da roleta de categorias */
+const ALL = "all";
+
+/** Roleta de categorias: tamanho, opacidade e giro de cada título pela distância até o do centro. */
+const T_SCALE = [1, 0.46, 0.36, 0.3];
+const T_OP = [1, 0.5, 0.2, 0];
+const T_RY = [0, 24, 36, 44];
+
 /**
  * Biblioteca em "palco 3D" (só vídeos em pé, 9:16 — quem filtra é a página): os vídeos são cartões
  * flutuando em perspectiva. O do centro é o da vez;
  * setas, teclado (← →), arrastar ou clicar num cartão ao lado trocam de vídeo. Clicar no do centro
- * dá play ali mesmo. As categorias no topo trocam a fila inteira.
+ * dá play ali mesmo. No topo, a roleta de categorias (mesmo gesto dos cartões): o título da vez no
+ * centro, com uma explicação curta embaixo; os vizinhos giram para os lados. Trocar de categoria troca
+ * a fila inteira. "Todas" vem por último.
  */
 export function WorkStage({
   videos,
@@ -60,14 +70,6 @@ export function WorkStage({
   /** textos da página no idioma dela (categorias e funções traduzidas pelo id) */
   t: Strings["workPage"];
 }) {
-  const [cat, setCat] = useState("");
-  const [idx, setIdx] = useState(0);
-  const [playing, setPlaying] = useState(false);
-  const rigRef = useRef<HTMLDivElement>(null);
-  const iframeRef = useRef<HTMLIFrameElement>(null);
-  const seen = useRef(new Set<string>());
-  const drag = useRef({ on: false, x: 0, moved: false });
-
   const clientName = useMemo(() => new Map(clients.map((c) => [c.id, c.name])), [clients]);
   const catLabel = useMemo(() => new Map(categories.map((c) => [c.id, t.categories[c.id] ?? c.label])), [categories, t]);
   const counts = useMemo(() => {
@@ -75,8 +77,32 @@ export function WorkStage({
     videos.forEach((v) => m.set(v.category, (m.get(v.category) ?? 0) + 1));
     return m;
   }, [videos]);
+  // categoria sem vídeo nenhum fica fora da roleta (aparece sozinha quando ganhar vídeos)
+  const tabs = useMemo(
+    () => [
+      ...categories
+        .filter((c) => counts.has(c.id))
+        .map((c) => ({ id: c.id, label: catLabel.get(c.id) ?? c.label, info: t.catInfo[c.id] ?? c.description, n: counts.get(c.id) ?? 0 })),
+      { id: ALL, label: t.all, info: t.allInfo, n: videos.length },
+    ],
+    [categories, counts, catLabel, t, videos.length],
+  );
 
-  const list = useMemo(() => (cat ? videos.filter((v) => v.category === cat) : videos), [videos, cat]);
+  const [cat, setCat] = useState(() => tabs[0].id);
+  const [idx, setIdx] = useState(0);
+  const [playing, setPlaying] = useState(false);
+  const rigRef = useRef<HTMLDivElement>(null);
+  const iframeRef = useRef<HTMLIFrameElement>(null);
+  const seen = useRef(new Set<string>());
+  const drag = useRef({ on: false, x: 0, moved: false });
+
+  const wheelRef = useRef<HTMLDivElement>(null);
+  const wheelDrag = useRef({ on: false, x: 0 });
+  const [tabW, setTabW] = useState<{ w: number[]; gap: number } | null>(null);
+
+  const ci = Math.max(0, tabs.findIndex((x) => x.id === cat));
+  const tab = tabs[ci];
+  const list = useMemo(() => (cat === ALL ? videos : videos.filter((v) => v.category === cat)), [videos, cat]);
   const n = list.length;
   const cur = list[Math.min(idx, n - 1)];
 
@@ -88,26 +114,74 @@ export function WorkStage({
     [n],
   );
 
-  const pickCat = (id: string) => {
+  const pickTab = (i: number) => {
+    const next = tabs[Math.max(0, Math.min(tabs.length - 1, i))];
+    if (!next || next.id === cat) return;
     setPlaying(false);
-    setCat(id);
+    setCat(next.id);
     setIdx(0);
   };
 
-  // link compartilhável: ?cat= guarda a categoria, #id guarda o vídeo
+  // link compartilhável: ?cat= guarda a categoria ("all" = Todas), #id guarda o vídeo
   useEffect(() => {
     const c = new URLSearchParams(window.location.search).get("cat") ?? "";
     const h = window.location.hash.slice(1);
     const hit = videos.find((v) => v.id === h);
-    const useCat = hit && c && hit.category !== c ? "" : c;
-    if (useCat && videos.some((v) => v.category === useCat)) setCat(useCat);
-    if (hit) setIdx((useCat ? videos.filter((v) => v.category === useCat) : videos).indexOf(hit));
-  }, [videos]);
+    const has = (id: string) => tabs.some((x) => x.id === id);
+    let useCat = has(c) ? c : "";
+    if (hit && useCat && useCat !== ALL && hit.category !== useCat) useCat = "";
+    if (!useCat) useCat = hit ? (has(hit.category) ? hit.category : ALL) : tabs[0].id;
+    setCat(useCat);
+    if (hit) setIdx(Math.max(0, (useCat === ALL ? videos : videos.filter((v) => v.category === useCat)).indexOf(hit)));
+  }, [videos, tabs]);
 
   useEffect(() => {
     if (!cur) return;
-    window.history.replaceState(null, "", `${window.location.pathname}${cat ? `?cat=${cat}` : ""}#${cur.id}`);
-  }, [cat, cur]);
+    const q = cat === tabs[0].id ? "" : `?cat=${cat}`;
+    window.history.replaceState(null, "", `${window.location.pathname}${q}#${cur.id}`);
+  }, [cat, cur, tabs]);
+
+  // mede a largura natural de cada título da roleta (fonte carregada, tela redimensionada) para
+  // encostar os vizinhos no do centro sem sobrepor, qualquer que seja o tamanho do nome
+  useEffect(() => {
+    const el = wheelRef.current;
+    if (!el) return;
+    const measure = () => {
+      const btns = [...el.querySelectorAll<HTMLElement>(".wk__tab")];
+      setTabW({ w: btns.map((b) => b.offsetWidth), gap: parseFloat(getComputedStyle(el).fontSize) * 0.7 });
+    };
+    measure();
+    document.fonts?.ready.then(measure);
+    const ro = new ResizeObserver(measure);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [tabs]);
+
+  /** posição de cada título: o da vez no centro; os outros enfileirados para os lados, menores e girando */
+  const tabPlace = (i: number) => {
+    const d = i - ci;
+    const a = Math.min(3, Math.abs(d));
+    if (!tabW) return { x: 0, s: d === 0 ? 1 : 0.3, op: d === 0 ? 1 : 0, ry: 0, a };
+    const dir = Math.sign(d);
+    let x = 0;
+    for (let k = 1; k <= Math.abs(d); k++) {
+      const sp = T_SCALE[Math.min(3, k - 1)];
+      const sn = T_SCALE[Math.min(3, k)];
+      x += ((tabW.w[ci + dir * (k - 1)] ?? 0) * sp) / 2 + (tabW.gap * (sp + sn)) / 2 + ((tabW.w[ci + dir * k] ?? 0) * sn) / 2;
+    }
+    return { x: dir * x, s: T_SCALE[a], op: T_OP[a], ry: -dir * T_RY[a], a };
+  };
+
+  // arrastar a roleta para o lado troca de categoria
+  const onWheelDown = (e: RPointerEvent<HTMLDivElement>) => {
+    wheelDrag.current = { on: true, x: e.clientX };
+  };
+  const onWheelUp = (e: RPointerEvent<HTMLDivElement>) => {
+    if (!wheelDrag.current.on) return;
+    wheelDrag.current.on = false;
+    const dx = e.clientX - wheelDrag.current.x;
+    if (Math.abs(dx) > 40) pickTab(ci + (dx < 0 ? 1 : -1));
+  };
 
   useEffect(() => {
     if (playing) return nudgeYouTubeQuality(iframeRef.current);
@@ -176,18 +250,44 @@ export function WorkStage({
     <div className="wk">
       <div className="wk__head">
         <h1 className="label">{heading}</h1>
-        <div className="wk__cats" role="group" aria-label={t.categoryGroup}>
-          <button type="button" className="chip" aria-pressed={!cat} onClick={() => pickCat("")}>
-            {t.all} <span>{videos.length}</span>
+        <div className="wk__wheel" role="group" aria-label={t.categoryGroup}>
+          <button type="button" className="wk__nav wk__nav--prev wk__wheel-nav" onClick={() => pickTab(ci - 1)} disabled={ci === 0} aria-label={t.prevCat}>
+            <IconArrow size={16} />
           </button>
-          {categories
-            .filter((c) => counts.has(c.id))
-            .map((c) => (
-              <button key={c.id} type="button" className="chip" aria-pressed={cat === c.id} onClick={() => pickCat(c.id)}>
-                {catLabel.get(c.id)} <span>{counts.get(c.id)}</span>
-              </button>
-            ))}
+          <div
+            ref={wheelRef}
+            className="wk__track"
+            data-ready={tabW ? "1" : undefined}
+            onPointerDown={onWheelDown}
+            onPointerUp={onWheelUp}
+            onPointerLeave={() => (wheelDrag.current.on = false)}
+          >
+            {tabs.map((x, i) => {
+              const p = tabPlace(i);
+              return (
+                <button
+                  key={x.id}
+                  type="button"
+                  className="wk__tab"
+                  data-pos={p.a}
+                  aria-pressed={i === ci}
+                  tabIndex={p.a > 2 ? -1 : 0}
+                  onClick={() => pickTab(i)}
+                  style={{ transform: `translateX(${p.x.toFixed(1)}px) rotateY(${p.ry}deg) scale(${p.s})`, opacity: p.op }}
+                >
+                  {x.label}
+                  <sup>{x.n}</sup>
+                </button>
+              );
+            })}
+          </div>
+          <button type="button" className="wk__nav wk__wheel-nav" onClick={() => pickTab(ci + 1)} disabled={ci >= tabs.length - 1} aria-label={t.nextCat}>
+            <IconArrow size={16} />
+          </button>
         </div>
+        <p className="wk__about" key={tab.id} aria-live="polite">
+          {tab.info}
+        </p>
       </div>
 
       <div className="wk__stage" data-playing={playing || undefined}>
@@ -305,7 +405,7 @@ export function WorkStage({
           <dl className="wk__facts">
             <div>
               <dt>{t.category}</dt>
-              <dd>{catLabel.get(cur.category) ?? cur.category}</dd>
+              <dd className="wk__dd-name">{catLabel.get(cur.category) ?? cur.category}</dd>
             </div>
             {cur.role.length > 0 && (
               <div>

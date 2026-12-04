@@ -11,9 +11,40 @@
   padding: clamp(88px, 11vh, 120px) var(--pad) clamp(18px, 3.5vh, 36px);
 }
 
-/* ------------------------------------------------------------ topo: título + categorias */
-.wk__head { display: grid; gap: 16px; position: relative; z-index: 30; }
-.wk__cats { display: flex; flex-wrap: wrap; gap: 8px; }
+/* ------------------------------------------------------------ topo: roleta de categorias */
+.wk__head { display: grid; justify-items: center; gap: clamp(8px, 1.4vh, 14px); position: relative; z-index: 30; text-align: center; }
+.wk__wheel { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 12px; width: min(1180px, 100%); }
+/* os títulos ficam todos no mesmo ponto (centro) e o JS empurra cada um para o lado pela distância;
+   as bordas somem num degradê, como uma roleta vista de frente */
+.wk__track {
+  position: relative; height: 1.3em; min-width: 0;
+  font-size: clamp(30px, 4.4vw, 64px); font-weight: 300; letter-spacing: -0.035em; line-height: 1.3;
+  perspective: 900px; touch-action: pan-y; cursor: grab; user-select: none;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 16%, #000 84%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 16%, #000 84%, transparent);
+}
+.wk__track:active { cursor: grabbing; }
+.wk__tab {
+  position: absolute; left: 50%; top: 0; translate: -50% 0; white-space: nowrap;
+  padding: 0; border: 0; background: none; font: inherit; letter-spacing: inherit; line-height: inherit; color: var(--text-hi); cursor: pointer;
+  transition: transform 0.8s var(--ease), opacity 0.6s var(--ease), color 0.4s var(--ease), text-shadow 0.6s var(--ease);
+}
+/* antes de medir, só o da vez aparece (sem animar do centro para os lados ao abrir a página) */
+.wk__track:not([data-ready]) .wk__tab { transition: none; }
+.wk__tab[data-pos="0"] { cursor: default; text-shadow: 0 0 40px rgba(31, 143, 106, 0.45); }
+.wk__tab:not([data-pos="0"]) { color: var(--text-dim); }
+.wk__tab:not([data-pos="0"]):hover { color: var(--text-hi); }
+.wk__tab[data-pos="3"] { visibility: hidden; pointer-events: none; }
+.wk__tab:focus-visible { outline: 1px solid var(--phthalo-lit); outline-offset: 6px; border-radius: 8px; }
+.wk__tab sup { margin-left: 0.18em; font-size: 0.28em; letter-spacing: 0.04em; vertical-align: 1.9em; line-height: 0; color: var(--phthalo-lit); font-variant-numeric: tabular-nums; }
+.wk__wheel-nav { width: 40px; height: 40px; }
+/* explicação da categoria: no máximo duas linhas, entra subindo a cada troca */
+.wk__about {
+  max-width: 80ch; min-height: 3em; margin: 0 auto;
+  font-size: clamp(14px, 1.1vw, 16px); line-height: 1.5; color: var(--text-dim); text-wrap: balance;
+  animation: wk-about 0.7s var(--ease) both;
+}
+@keyframes wk-about { from { opacity: 0; transform: translateY(8px); } }
 .chip { padding: 8px 14px; font: inherit; font-size: 12px; line-height: 1; color: var(--text-hi); cursor: pointer; white-space: nowrap; }
 .chip span { margin-left: 6px; color: var(--text-mute); font-variant-numeric: tabular-nums; }
 .chip[aria-pressed="true"] {
@@ -104,6 +135,8 @@
 .wk__facts div { display: flex; justify-content: space-between; gap: 14px; padding: 9px 0; border-bottom: 1px solid var(--hairline); }
 .wk__facts dt { font-size: 10.5px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--text-mute); }
 .wk__facts dd { margin: 0; font-size: 13px; color: var(--text-hi); text-align: right; text-transform: capitalize; }
+/* nome de categoria já vem escrito certo ("Histórias de vida"); o capitalize é só para as funções */
+.wk__facts dd.wk__dd-name { text-transform: none; }
 .wk__yt { margin-top: 18px; display: inline-flex; align-items: center; gap: 10px; padding: 10px 16px; border-radius: var(--r-pill); font-size: 11.5px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-hi); border: 1px solid rgba(255, 255, 255, 0.16); transition: border-color 0.3s var(--ease), box-shadow 0.3s var(--ease), color 0.3s var(--ease); }
 .wk__yt:hover { color: #fff; border-color: rgba(79, 214, 168, 0.55); box-shadow: 0 0 26px rgba(31, 143, 106, 0.35); }
 
@@ -140,7 +173,9 @@
 }
 @media (max-width: 700px) {
   .wk { --ch: clamp(300px, 50svh, 520px); }
-  .wk__cats { flex-wrap: nowrap; overflow-x: auto; margin-inline: calc(var(--pad) * -1); padding-inline: var(--pad); scrollbar-width: none; }
-  .wk__cats::-webkit-scrollbar { display: none; }
+  .wk__wheel { gap: 6px; }
+  .wk__wheel-nav { width: 34px; height: 34px; }
+  .wk__track { font-size: clamp(24px, 7.4vw, 34px); -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); }
+  .wk__about { min-height: 4.5em; font-size: 13.5px; }
   .wk__panel--info { grid-template-columns: 1fr; }
 }
