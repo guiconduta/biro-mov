@@ -170,8 +170,7 @@ botão de som / qualquer áudio no site.
 
 ## 7. Pendências
 
-- **Minhas (conteúdo):** foto da etapa
-  Pré-produção do Como trabalho, descrições dos trabalhos, escolha dos trabalhos e de quais
+- **Minhas (conteúdo):** descrições dos trabalhos, escolha dos trabalhos e de quais
   vídeos entram no `/work`, títulos "a confirmar",
   categorias em inglês, cliente dos vídeos imobiliários avulsos, logo em vetor.
 - **Intro em vídeo (combinada em 2026-09-24, aguardando meu vídeo):** 3–5s em tela cheia,
