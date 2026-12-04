@@ -67,6 +67,9 @@
 .reveal--list li:nth-child(2) { --li: 1; }
 .reveal--list li:nth-child(3) { --li: 2; }
 .reveal--list li:nth-child(4) { --li: 3; }
+.reveal--list li:nth-child(5) { --li: 4; }
+.reveal--list li:nth-child(6) { --li: 5; }
+.reveal--list li:nth-child(7) { --li: 6; }
 .magnetic, .magnetic__inner { display: inline-block; }
 .magnetic__inner { will-change: transform; } /* posição vem do Magnetic, quadro a quadro */
 
@@ -511,6 +514,20 @@ button.pf__media-link { width: 100%; padding: 0; border: 0; background: none; fo
 .about__text { display: grid; gap: 1em; max-width: 34em; font-size: clamp(17px, 1.3vw, 21px); font-weight: 300; line-height: 1.55; letter-spacing: -0.015em; color: var(--text-hi); }
 .about__photo { position: relative; aspect-ratio: 4 / 5; overflow: hidden; border-radius: 4px; }
 .about__photo img { width: 100%; height: 100%; object-fit: cover; object-position: 46% 40%; }
+/* números do fim do Sobre: três colunas separadas por fio, número grande e fino como os títulos */
+.stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: clamp(56px, 8vw, 120px) 0 0; border-top: 1px solid var(--hairline); }
+.stats__item { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 10px; padding: clamp(24px, 3vw, 44px) clamp(12px, 2.4vw, 40px) 0; }
+.stats__item + .stats__item { border-left: 1px solid var(--hairline); }
+.stats__item:first-child { padding-left: 0; }
+.stats__n { margin: 0; font-size: clamp(40px, 6.4vw, 112px); font-weight: 200; letter-spacing: -0.05em; line-height: 0.95; color: var(--text-hi); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.stats__plus { color: var(--phthalo-lit); font-weight: 300; margin-left: 0.02em; }
+/* algarismos de largura fixa só durante a contagem (não tremem); no final, espaçamento natural ("1M" sem buraco) */
+.stats[data-done] .stats__n { font-variant-numeric: normal; }
+.stats__label { font-size: clamp(13px, 1.05vw, 16px); font-weight: 400; color: var(--text-dim); line-height: 1.4; }
+@media (max-width: 620px) {
+  .stats__item { padding-inline: 10px; }
+  .stats__label { font-size: 12.5px; }
+}
 .about__photo::after {
   content: ""; position: absolute; inset: 0; pointer-events: none;
   /* a última camada (preto a 22%) faz o papel do antigo filtro de brilho 0,78 */
@@ -726,6 +743,30 @@ button.pf__media-link { width: 100%; padding: 0; border: 0; background: none; fo
   .wtl__ruler span { display: none; }
 }
 
+/* ------------------------------------------------------------ FAQ */
+/* lista numerada que abre ao clicar: fio entre as perguntas, número em verde, + que vira − */
+.faq { padding: clamp(80px, 11vw, 160px) var(--pad); border-top: 1px solid var(--hairline); }
+.faq__head { display: grid; gap: 14px; justify-items: center; text-align: center; margin-bottom: clamp(36px, 5vw, 64px); }
+.faq__title { font-size: clamp(34px, 4.6vw, 64px); font-weight: 300; letter-spacing: -0.04em; line-height: 1.02; color: var(--text-hi); }
+.faq__list { max-width: 880px; margin: 0 auto; border-top: 1px solid var(--hairline); }
+.faq__list > li { border-bottom: 1px solid var(--hairline); }
+.faq__q {
+  display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: clamp(14px, 2vw, 24px);
+  padding: clamp(18px, 2vw, 24px) 4px; cursor: pointer; list-style: none;
+  font-size: clamp(17px, 1.5vw, 21px); font-weight: 400; color: var(--text-hi); letter-spacing: -0.01em;
+  transition: color 0.3s var(--ease);
+}
+.faq__q::-webkit-details-marker { display: none; }
+.faq__q:hover { color: #fff; }
+.faq__n { font-size: 12px; letter-spacing: 0.18em; color: var(--phthalo-lit); font-variant-numeric: tabular-nums; }
+.faq__icon { position: relative; width: 14px; height: 14px; }
+.faq__icon::before, .faq__icon::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 1.5px; margin-top: -0.75px; background: currentColor; transition: transform 0.4s var(--ease); }
+.faq__icon::after { transform: rotate(90deg); }
+.faq__item[open] .faq__icon::after { transform: rotate(0deg); }
+.faq__a { max-width: 66ch; padding: 0 4px clamp(20px, 2.2vw, 28px) calc(4px + 1.9em + clamp(14px, 2vw, 24px)); font-size: clamp(15px, 1.15vw, 17px); line-height: 1.65; color: var(--text-dim); animation: faq-in 0.6s cubic-bezier(0.16, 1, 0.3, 1) both; }
+@keyframes faq-in { from { opacity: 0; transform: translateY(-6px); } }
+@media (max-width: 620px) { .faq__a { padding-left: 4px; } }
+
 /* ------------------------------------------------------------ 07 contato */
 .contact {
   position: relative; overflow: clip; min-height: 100svh;
@@ -737,7 +778,9 @@ button.pf__media-link { width: 100%; padding: 0; border: 0; background: none; fo
 .contact > * { position: relative; }
 .contact > .contact__glow { position: absolute; }
 /* a chamada e os contatos diretos de um lado, o formulário do outro — tudo numa tela só */
-.contact__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 580px); align-items: center; gap: clamp(40px, 7vw, 130px); }
+.contact__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 580px); align-items: start; gap: clamp(40px, 7vw, 130px); }
+/* o formulário-briefing é alto: a chamada acompanha a rolagem ao lado dele (só no computador) */
+.contact__intro { position: sticky; top: clamp(90px, 12vh, 140px); }
 .contact__headline { margin: clamp(20px, 3vw, 40px) 0 0; font-size: clamp(40px, 5.6vw, 92px); font-weight: 200; letter-spacing: -0.05em; line-height: 0.98; color: var(--text-hi); }
 .contact__sub { margin: clamp(14px, 1.6vw, 22px) 0 0; max-width: 42ch; font-size: clamp(16px, 1.3vw, 19px); font-weight: 400; line-height: 1.6; color: var(--text-dim); }
 .btn--lg { padding: 20px 36px; font-size: clamp(16px, 1.4vw, 20px); }
@@ -761,6 +804,18 @@ button.pf__media-link { width: 100%; padding: 0; border: 0; background: none; fo
 .cform__status { display: inline-flex; align-items: center; gap: 8px; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-dim); white-space: nowrap; }
 .cform__dot { width: 7px; height: 7px; border-radius: 50%; background: var(--phthalo-glow); box-shadow: 0 0 10px rgba(31, 143, 106, 0.8); animation: rec 2s ease-in-out infinite; }
 .cform__row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+/* briefing: rótulo com * (obrigatório) ou "opcional"; grupos de opções em pílulas */
+.cform__note-req { margin: -10px 0 0; font-size: 12.5px; color: var(--text-mute); }
+.cform__lbl { display: inline-flex; align-items: baseline; gap: 6px; }
+.cform__req { color: var(--phthalo-lit); }
+.cform__opt { font-size: 10.5px; letter-spacing: 0.08em; text-transform: none; color: var(--text-mute); }
+.cform__group { border: 0; margin: 0; padding: 0; min-width: 0; }
+.cform__group legend { padding: 0; margin-bottom: 8px; }
+.cform__chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.cform__chip { display: inline-flex; align-items: center; min-height: 40px; padding: 9px 16px; font-size: 14px; letter-spacing: normal; text-transform: none; color: var(--text); cursor: pointer; }
+.cform__chip:has(input:checked) { color: var(--bg); background: var(--text-hi); border-color: var(--text-hi); }
+.cform__chip:has(input:focus-visible) { outline: 2px solid var(--phthalo-lit); outline-offset: 3px; }
+.cform__field input[type="date"] { color-scheme: dark; }
 .cform__field { display: grid; gap: 8px; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-dim); }
 /* 16px nos campos: abaixo disso o iPhone dá zoom sozinho ao tocar */
 .cform__field input, .cform__field textarea, .cform__field select {
@@ -785,7 +840,7 @@ button.pf__media-link { width: 100%; padding: 0; border: 0; background: none; fo
 .cform__send .cform__submit { padding-inline: 18px; }
 .cform__note { font-size: 13px; color: var(--phthalo-lit); }
 @media (max-width: 640px) { .cform__row, .cform__send { grid-template-columns: 1fr; } .cform__head { flex-direction: column-reverse; gap: 14px; } }
-@media (max-width: 980px) { .contact__grid { grid-template-columns: 1fr; } .contact__links { max-width: none; } }
+@media (max-width: 980px) { .contact__grid { grid-template-columns: 1fr; } .contact__intro { position: static; } .contact__links { max-width: none; } }
 
 /* ------------------------------------------------------------ footer */
 /* o respiro embaixo deixa os links livres da pílula do timecode, que fica fixa no pé da tela */

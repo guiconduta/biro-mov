@@ -1,8 +1,9 @@
 import { Fragment } from "react";
 import Image from "next/image";
-import { ABOUT } from "@/content/home.config";
+import { ABOUT, STATS } from "@/content/home.config";
 import type { Strings } from "@/content/i18n";
 import { Reveal } from "@/components/ui/Reveal";
+import { Stats } from "@/components/site/Stats";
 
 /** Cada palavra vira um <span class="w"> com a sua posição (--wi), para o texto entrar palavra por palavra. */
 function words(text: string, start: number) {
@@ -50,6 +51,11 @@ export function About({ t }: { t: Strings }) {
           </div>
         </Reveal>
       </div>
+
+      {/* a história acima, a prova embaixo: projetos, visualizações e anos */}
+      <Reveal delay={100}>
+        <Stats items={STATS} labels={t.about.stats} />
+      </Reveal>
     </section>
   );
 }

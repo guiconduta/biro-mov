@@ -10,6 +10,9 @@
  */
 import {
   ABOUT,
+  BRIEF,
+  FAQ,
+  STATS,
   CONTACT,
   CONTACT_FORM,
   COPY,
@@ -35,7 +38,7 @@ export type Strings = {
   labels: { showreel: string; work: string; clients: string; how: string; why: string; contact: string };
   reel: { play: string; empty: string; title: string };
   works: { seeAll: string; seeProject: string; category: string; year: string; role: string; close: string; items: readonly { title: string; category: string; roles: readonly string[] }[] };
-  about: { headline: string; text: string; photoAlt: string };
+  about: { headline: string; text: string; photoAlt: string; stats: readonly string[] };
   how: { prev: string; next: string; todo: string; steps: readonly { title: string; text: string }[] };
   why: { eyebrow: string; title: string; sub: string; items: readonly { title: string; text: string }[] };
   contact: { headline: string; sub: string; whatsapp: string; email: string };
@@ -47,6 +50,30 @@ export type Strings = {
     /** "whatsapp": um botão só (PT) · "both": e-mail e WhatsApp lado a lado (EN/ES) */
     channels: "whatsapp" | "both";
     sendWhatsapp: string; sendEmail: string; sentWhatsapp: string; sentEmail: string; prefix: string;
+  };
+  faq: { label: string; title: string; items: readonly { q: string; a: string }[] };
+  /** campos extras do formulário-briefing */
+  brief: {
+    required: string;
+    optional: string;
+    contactLabel: string;
+    contactOptions: readonly string[];
+    whatsappPlaceholder: string;
+    instagramPlaceholder: string;
+    needLabel: string;
+    needHint: string;
+    needOptions: readonly string[];
+    descPlaceholder: string;
+    durationLabel: string;
+    durationPlaceholder: string;
+    perMonthLabel: string;
+    formatLabel: string;
+    formatHint: string;
+    formatOptions: readonly string[];
+    deadlineLabel: string;
+    linkLabel: string;
+    linkPlaceholder: string;
+    descLabel: string;
   };
   footer: { email: string };
   timecodeHome: string;
@@ -70,7 +97,7 @@ const PT: Strings = {
     seeAll: COPY.seeAllWorks, seeProject: COPY.seeProject, category: "Categoria", year: "Ano", role: "Função", close: "Fechar",
     items: FEATURED_WORKS.map((w) => ({ title: w.title, category: w.category, roles: w.roles })),
   },
-  about: { headline: SOBRE_HEADLINE, text: SOBRE_TEXT, photoAlt: ABOUT.photoAlt },
+  about: { headline: SOBRE_HEADLINE, text: SOBRE_TEXT, photoAlt: ABOUT.photoAlt, stats: STATS.map((s) => s.label) },
   how: { prev: "Etapa anterior", next: "Próxima etapa", todo: "[TEXTO DA ETAPA]", steps: WORKFLOW_DATA.map((s) => ({ title: s.title, text: s.text })) },
   why: { eyebrow: WHY_ME.eyebrow, title: WHY_ME.title, sub: WHY_ME.sub, items: WHY_ME.items.map((i) => ({ title: i.title, text: i.text })) },
   contact: { headline: COPY.contactHeadline, sub: COPY.contactSub, whatsapp: "WhatsApp", email: "E-mail" },
@@ -86,6 +113,8 @@ const PT: Strings = {
     sentEmail: "Abrindo o seu e-mail com a mensagem pronta para enviar…",
     prefix: "Novo projeto — site BIRO.mov",
   },
+  faq: FAQ,
+  brief: BRIEF,
   footer: { email: "E-mail" },
   timecodeHome: "Início",
   workPage: {

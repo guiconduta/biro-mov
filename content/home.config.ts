@@ -156,6 +156,18 @@ export const ABOUT = {
   photoHeight: 1335,
 } as const;
 
+/**
+ * Números no fim do Sobre (contam do zero quando entram na tela). value = o número que conta;
+ * unit = o que vem colado depois ("M" de milhão); sempre aparece com "+" no fim.
+ * O texto de cada número em EN/ES fica em content/i18n.en.ts e i18n.es.ts.
+ */
+export type Stat = { value: number; unit?: string; label: string };
+export const STATS: Stat[] = [
+  { value: 300, label: "Projetos entregues" },
+  { value: 1, unit: "M", label: "Visualizações somadas" },
+  { value: 3, label: "Anos filmando e editando" },
+];
+
 /* -------------------------------------------------- clientes e experiências */
 export type ClientItem = {
   name: string;
@@ -193,6 +205,47 @@ export const WHY_ME = {
     { kicker: "", title: "Transparência", text: "Prazos, roteiros e um material de apoio para você chegar preparado na gravação. Tudo combinado antes de começar.", icon: "clipboard" },
     { kicker: "", title: "Fidelidade", text: "Pacotes mensais com desconto para quem quer conteúdo com constância.", icon: "sparkle" },
   ] satisfies WhyItem[],
+};
+
+/* --------------------------------------------------------------- FAQ */
+// perguntas e respostas (aprovadas por mim). EN/ES em content/i18n.en.ts e i18n.es.ts
+export const FAQ = {
+  label: "PERGUNTAS FREQUENTES",
+  title: "Suas dúvidas, respondidas.",
+  items: [
+    { q: "Quanto custa um projeto?", a: "Cada projeto tem um preço próprio. Uma edição simples dá um trabalho bem diferente de um vídeo com motion graphics complexos e muitos efeitos visuais. Me conte sobre o seu projeto no formulário e eu volto com uma proposta feita para ele." },
+    { q: "Qual o prazo de entrega?", a: "Em geral, entrego em 2 a 3 dias (48 a 72 horas). Projetos mais complexos podem levar até 7 dias corridos. Se você tem uma data certa, coloque na descrição do projeto que eu te digo, antes de começar, se dá para cumprir." },
+    { q: "Quantas rodadas de alteração estão incluídas?", a: "Incluo 2 rodadas para alterações importantes. Ajustes pequenos, que não geram muito retrabalho, ficam fora dessa conta. Rodadas extras são cobradas por hora, e eu passo o orçamento antes de começar. Mudanças maiores, como um conceito ou um roteiro novo, são orçadas à parte, para nada virar surpresa depois." },
+    { q: "Com quais programas você edita?", a: "Edito no Premiere Pro e no After Effects, da Adobe, e faço a cor no DaVinci Resolve." },
+    { q: "E se eu tiver só um vídeo, sem trabalho contínuo?", a: "Pode mandar, projeto avulso também é bem-vindo. No formulário, coloque 1 em \"Vídeos por mês\" e descreva o que você precisa." },
+    { q: "Como eu envio o material gravado?", a: "Normalmente por um link do Google Drive, Dropbox ou WeTransfer, que você cola no formulário. Se os arquivos forem muito grandes ou estiverem desorganizados, a gente combina a melhor forma de enviar depois do seu contato." },
+    { q: "Quais formas de pagamento você aceita?", a: "Aceito Pix, boleto e cartão de crédito, com parcelamento. A forma de pagamento e as condições ficam combinadas antes de o projeto começar." },
+  ],
+};
+
+/* ------------------------------------------------- formulário-briefing (contato) */
+// campos extras do formulário (sem orçamento: valores só na conversa, nunca no site)
+export const BRIEF = {
+  required: "Campos com * são obrigatórios",
+  optional: "opcional",
+  contactLabel: "Contato preferido",
+  contactOptions: ["WhatsApp", "E-mail", "Instagram"],
+  whatsappPlaceholder: "(47) 99999-9999",
+  instagramPlaceholder: "@seuperfil",
+  needLabel: "O que você precisa?",
+  needHint: "escolha um",
+  needOptions: ["Edição", "Captação + edição", "Pacote mensal"],
+  descPlaceholder: "O que você quer fazer, para quem é e o que o vídeo precisa alcançar?",
+  durationLabel: "Duração do vídeo",
+  durationPlaceholder: "Ex.: 60 segundos",
+  perMonthLabel: "Vídeos por mês",
+  formatLabel: "Formato",
+  formatHint: "pode marcar mais de um",
+  formatOptions: ["Vertical 9:16", "Horizontal 16:9", "Quadrado 1:1"],
+  deadlineLabel: "Prazo desejado",
+  linkLabel: "Link do material",
+  linkPlaceholder: "Cole um link do Drive, Dropbox ou WeTransfer",
+  descLabel: "Descrição do projeto",
 };
 
 /* --------------------------------------------------------- como trabalho */

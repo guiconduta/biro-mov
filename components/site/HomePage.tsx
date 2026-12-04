@@ -10,6 +10,7 @@ import { About } from "@/components/site/About";
 import { Clients } from "@/components/site/Clients";
 import { Workflow } from "@/components/site/Workflow";
 import { WhyMe } from "@/components/site/WhyMe";
+import { Faq } from "@/components/site/Faq";
 import { Contact } from "@/components/site/Contact";
 import { Footer } from "@/components/site/Footer";
 import { ScrollTimecode } from "@/components/ui/ScrollTimecode";
@@ -34,7 +35,7 @@ export function homeMetadata(locale: Locale): Metadata {
 }
 
 // Ordem fixa da Home: 01 Hero · 02 Showreel · 03 Trabalhos · 04 Sobre ·
-// 05 Clientes e experiências · 06 Como trabalho · 07 Por que me escolher · 08 Contato
+// 05 Clientes e experiências · 06 Como trabalho · 07 Por que me escolher · 08 FAQ · 09 Contato
 export function HomePage({ locale }: { locale: Locale }) {
   const t = getStrings(locale);
   return (
@@ -49,6 +50,7 @@ export function HomePage({ locale }: { locale: Locale }) {
         <Clients t={t} />
         <Workflow t={t} />
         <WhyMe t={t} />
+        <Faq t={t} />
         <Contact t={t} />
       </main>
       <Footer t={t} />

@@ -47,7 +47,7 @@ export function Contact({ t }: { t: Strings }) {
         </div>
 
         <Reveal delay={250} className="contact__form">
-          <ContactForm t={t.form} />
+          <ContactForm t={t.form} b={t.brief} />
         </Reveal>
       </div>
     </section>

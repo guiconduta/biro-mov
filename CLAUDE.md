@@ -114,7 +114,7 @@ polimento Nguyan). Peças antigas são recuperáveis pelo git, não reintroduzir
   em duas linhas). Os pares nascem juntos e se abrem no zoom-out, quando o retrato entra —
   o mesmo gesto do nome, que se abre em volta do rosto. O texto dos pares fica no script.
 - Ordem da Home: Hero → Showreel → Trabalhos → Sobre → Clientes → Como trabalho →
-  Por que me escolher → Contato.
+  Por que me escolher → FAQ → Contato.
 - Showreel: **provisório** com o vídeo "Olá 2026" (`SHOWREEL` em `content/home.config.ts`),
   até o showreel oficial ficar pronto. Por isso o "Olá 2026" não está na lista de Trabalhos.
 - Trabalhos (`FEATURED_WORKS`, hoje 2): o 1º entra em tela cheia de borda a borda, os
@@ -127,13 +127,22 @@ polimento Nguyan). Peças antigas são recuperáveis pelo git, não reintroduzir
   legenda. Timecode fixo no pé da tela (some no hero e quando o Como trabalho cruza o meio
   da tela).
 - Sobre: dois parágrafos (textos finais meus, 2026-11-20) + foto. O bloco "Criação / Direção / Edição" com rack focus foi
-  removido a meu pedido.
+  removido a meu pedido. No fim do Sobre, três números (`STATS` em `home.config.ts`: 300+
+  projetos, 1M+ visualizações, 3+ anos) que contam do zero quando entram na tela.
+- FAQ (`FAQ` em `home.config.ts`): 7 perguntas com as minhas respostas (passadas pelo
+  /humanizer), lista que abre ao clicar (`<details>`, sem JavaScript). Em EN/ES o FAQ 7 cita
+  PayPal para clientes de fora. Estrutura inspirada em aslaniedits.vercel.app, textos meus.
 - "Por que me escolher": 6 cartões com os textos finais (2026-11-20), **todos visíveis** (o "clique
   para descobrir" foi removido a meu pedido); `kicker` vazio esconde a etiqueta pequena.
-- Contato em duas colunas (chamada + contatos diretos | formulário). O formulário **envia
-  por WhatsApp** (abre `wa.me` com a mensagem pronta): Nome, E-mail, Tipo de projeto
-  (opcional), Mensagem. O campo WhatsApp saiu por ser redundante. Em inglês e espanhol há
-  **dois botões**: enviar por e-mail (abre o e-mail do visitante) e por WhatsApp.
+- Contato em duas colunas (chamada + contatos diretos | formulário); a chamada "Pronto para
+  conquistar o seu espaço no mundo?" e o texto embaixo dela **não mudam** (identidade). O
+  formulário é um **briefing** (`BRIEF` em `home.config.ts`): Nome*, E-mail*, Contato
+  preferido* (WhatsApp/E-mail/Instagram + número ou @), O que você precisa* (PT: Edição,
+  Captação + edição, Pacote mensal; EN/ES sem captação, porque para fora é só remoto), Tipo de
+  projeto, Descrição*, Duração*, Vídeos por mês*, Formato (9:16/16:9/1:1), Prazo, Link do
+  material. **Sem orçamento nem valores no site** (pedido meu): preço só na conversa.
+  Envia por WhatsApp com a mensagem já organizada; em inglês e espanhol há também enviar por
+  e-mail.
 - `/work` = palco 3D de cartões 9:16 flutuando, **só vídeos verticais** (a página filtra
   `format === "9:16"`). Capas do YouTube `oar2.jpg` com fallback maxres/sd/hq.
 - Clientes: logos brancos em `public/clients/`, marquee que não pausa no hover.
