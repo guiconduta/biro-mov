@@ -3,28 +3,34 @@
 import { useEffect, useRef, useState } from "react";
 import type { Stat } from "@/content/home.config";
 
-/** 300 → "300" · 1 + "M" → "1M" · na contagem, 0,4 + "M" → "400K" (o número "cresce" de verdade). */
+/** Valor final: 300 → "300" · 1 + "M" → "1M". */
 function format(n: number, unit?: string) {
-  if (unit === "M") {
-    // perto do fim (0,9996 arredondaria para "1000K") já mostra "1M": a contagem nunca passa por "1000K"
-    const k = Math.round(n * 1000);
-    if (k >= 1000) return `${Number.isInteger(n) || Math.round(n * 10) % 10 === 0 ? Math.round(n) : n.toFixed(1)}M`;
-    return `${k}K`;
-  }
+  if (unit === "M") return `${Number.isInteger(n) ? n : n.toFixed(1)}M`;
   return String(Math.round(n));
+}
+
+/** Um número inteiro do jeito que um contador escreve: 1 … 999, 1K … 999K, 1M. Nunca "1000K". */
+function counter(n: number) {
+  if (n < 1000) return String(n);
+  if (n < 1_000_000) return `${Math.floor(n / 1000)}K`;
+  const m = Math.floor(n / 100_000) / 10;
+  return `${Number.isInteger(m) ? m : m.toFixed(1)}M`;
 }
 
 const DUR = 1900;
 /** desacelera no fim, como uma agulha parando */
 const ease = (k: number) => 1 - Math.pow(1 - k, 4);
-/** a partir daqui (92% do valor) o "K" sobe e sai e o "M" entra por baixo, ainda no embalo da contagem */
-const ROLL = 0.92;
+const easeM = (k: number) => 1 - Math.pow(1 - k, 3);
 
 /**
  * Os números do fim do Sobre. Contam do zero até o valor quando entram na tela, como um contador
  * de quadros parando no timecode final. O desfoque acompanha a velocidade (forte na largada, zero
- * quando o número pousa). No "1M", a troca de K para M é uma rolagem contínua, sem corte.
- * Antes de entrar (e para quem desliga animações) mostram o valor final — o servidor já entrega
+ * quando o número pousa).
+ *
+ * O "1M" é uma contagem de verdade, sem troca de camada (pedido de 2026-12-10): 1, 2, 3 … 999,
+ * 1K, 2K … 999K, 1M. Para passar por todas as casas no mesmo tempo dos outros números, ele sobe em
+ * escala de ordem de grandeza (unidades, milhares, milhões), e desacelera chegando no milhão.
+ * Antes de entrar (e para quem desliga animações) todos mostram o valor final — o servidor já entrega
  * o número certo, nada fica em branco sem JavaScript.
  */
 export function Stats({ items, labels }: { items: readonly Stat[]; labels: readonly string[] }) {
@@ -58,11 +64,18 @@ export function Stats({ items, labels }: { items: readonly Stat[]; labels: reado
     };
   }, []);
 
-  const p = ease(k);
   // desfoque de movimento: proporcional à velocidade da contagem (cai junto com ela)
   const blur = k < 1 ? 2 * Math.pow(1 - k, 2.2) : 0;
   const filter = blur > 0.05 ? `blur(${blur.toFixed(2)}px)` : undefined;
-  const r = Math.min(1, Math.max(0, (p - ROLL) / (1 - ROLL))); // 0–1: quanto a rolagem K→M já andou
+
+  const shown = (s: Stat) => {
+    if (k >= 1) return format(s.value, s.unit);
+    if (s.unit === "M") {
+      const total = s.value * 1_000_000;
+      return counter(Math.floor(Math.pow(total, easeM(k)))); // 1 → total, casa por casa
+    }
+    return String(Math.round(s.value * ease(k)));
+  };
 
   return (
     <dl ref={ref} className="stats" data-done={k >= 1 || undefined}>
@@ -74,26 +87,10 @@ export function Stats({ items, labels }: { items: readonly Stat[]; labels: reado
             <span className="sr-only">{format(s.value, s.unit)}+ </span>
             {labels[i] ?? s.label}
           </dt>
-          {s.unit === "M" ? (
-            <dd className="stats__n" aria-hidden style={{ filter }}>
-              {/* duas faces no mesmo lugar: a contagem em K sobe e sai, o valor em M sobe e entra */}
-              <span className="stats__reel">
-                <span className="stats__face" style={{ transform: `translateY(${(-r * 118).toFixed(2)}%)` }}>
-                  {`${Math.min(999, Math.round(s.value * p * 1000))}K`}
-                  <span className="stats__plus">+</span>
-                </span>
-                <span className="stats__face stats__face--end" style={{ transform: `translateY(${((1 - r) * 118).toFixed(2)}%)` }}>
-                  {format(s.value, s.unit)}
-                  <span className="stats__plus">+</span>
-                </span>
-              </span>
-            </dd>
-          ) : (
-            <dd className="stats__n" aria-hidden style={{ filter }}>
-              {format(s.value * p, s.unit)}
-              <span className="stats__plus">+</span>
-            </dd>
-          )}
+          <dd className="stats__n" aria-hidden style={{ filter }}>
+            {shown(s)}
+            <span className="stats__plus">+</span>
+          </dd>
         </div>
       ))}
     </dl>

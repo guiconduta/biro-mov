@@ -142,13 +142,19 @@ polimento Nguyan). Peças antigas são recuperáveis pelo git, não reintroduzir
   e loja à direita; no celular as fotos vêm antes do texto. Fotos em `public/branding/`
   (`sobre-drone.jpg`, `sobre.jpg`, `sobre-loja.webp`), qualidade 90. A `sobre.jpg` (P&B) é um
   arquivo pequeno: para ficar HD de verdade, preciso mandar o original. O bloco "Criação / Direção / Edição" com rack focus foi
-  removido a meu pedido. No fim do Sobre, três números (`STATS` em `home.config.ts`: 300+
-  projetos, 1M+ visualizações, 3+ anos) que contam do zero quando entram na tela.
+  removido a meu pedido. No fim do Sobre, três números (`STATS` em `home.config.ts`: 400+
+  projetos, 1M+ visualizações, 3+ anos) que contam do zero quando entram na tela. O 1M é uma
+  **contagem de verdade** (1, 2 … 999, 1K … 999K, 1M), sem rolagem nem troca de camada no meio.
 - FAQ (`FAQ` em `home.config.ts`): 7 perguntas com as minhas respostas (passadas pelo
   /humanizer), lista que abre ao clicar (`<details>`, sem JavaScript). Em EN/ES o FAQ 7 cita
   PayPal para clientes de fora. Estrutura inspirada em aslaniedits.vercel.app, textos meus.
 - "Por que me escolher": 6 cartões com os textos finais (2026-11-20), **todos visíveis** (o "clique
   para descobrir" foi removido a meu pedido); `kicker` vazio esconde a etiqueta pequena.
+- Contato: de fundo, o **anjo com o arco** (`public/branding/anjo-contato.webp`, arte "anjo do fechamento"
+  da pasta de branding; 2026-12-10): a flechada simboliza o primeiro passo e mira a chamada. Fica no
+  topo da seção, some num degradê para baixo; o cartão do formulário é quase fechado para o anjo passar
+  atrás só como sombra. Fotos das etapas (2026-12-10): Pré-produção e Captação trocadas entre si,
+  Cor = rodas de cor, Som = timeline com trilhas, Entrega = ícone do Drive.
 - Contato em duas colunas (chamada + contatos diretos | formulário); a chamada "Pronto para
   conquistar o seu espaço no mundo?" e o texto embaixo dela **não mudam** (identidade). O
   formulário é um **briefing** (`BRIEF` em `home.config.ts`): Nome*, E-mail*, Contato

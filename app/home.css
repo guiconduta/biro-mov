@@ -561,15 +561,6 @@ button.pf__media-link { width: 100%; padding: 0; border: 0; background: none; fo
 /* algarismos de largura fixa só durante a contagem (não tremem); no final, espaçamento natural ("1M" sem buraco) */
 .stats[data-done] .stats__n { font-variant-numeric: normal; }
 /* o desfoque da contagem vem do Stats.tsx, quadro a quadro, proporcional à velocidade */
-/* "1M": rolo de duas faces (K sai por cima, M entra por baixo), bordas com fade como uma janela de contador */
-.stats__reel {
-  display: inline-grid; overflow: hidden; vertical-align: top;
-  padding-block: 0.14em; margin-block: -0.14em;
-  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 0.14em, #000 calc(100% - 0.14em), transparent);
-  mask-image: linear-gradient(to bottom, transparent, #000 0.14em, #000 calc(100% - 0.14em), transparent);
-}
-.stats__face { grid-area: 1 / 1; white-space: nowrap; font-variant-numeric: tabular-nums; }
-.stats__face--end { font-variant-numeric: normal; }
 .stats__label { font-size: clamp(13px, 1.05vw, 16px); font-weight: 400; color: var(--text-dim); line-height: 1.4; }
 @media (max-width: 620px) {
   .stats__item { padding-inline: 10px; }
@@ -827,6 +818,16 @@ button.pf__media-link { width: 100%; padding: 0; border: 0; background: none; fo
 .contact__glow { position: absolute; left: 0; right: 0; bottom: -30%; height: 95%; pointer-events: none; background: radial-gradient(60% 60% at 50% 100%, rgba(23, 101, 76, 0.36), transparent 70%); }
 .contact > * { position: relative; }
 .contact > .contact__glow { position: absolute; }
+.contact > .contact__bg { position: absolute; }
+/* fundo do Contato: o anjo da flechada. Preto da arte some no fundo (screen); a imagem ocupa o topo
+   da seção na proporção dela e desaparece num degradê para baixo, atrás da chamada e do formulário */
+.contact__bg {
+  top: 0; left: 0; right: 0; aspect-ratio: 1672 / 941; pointer-events: none;
+  background: url("/branding/anjo-contato.webp") center top / cover no-repeat;
+  opacity: 0.6; mix-blend-mode: screen;
+  -webkit-mask-image: linear-gradient(to bottom, #000 45%, transparent 96%);
+  mask-image: linear-gradient(to bottom, #000 45%, transparent 96%);
+}
 /* a chamada e os contatos diretos de um lado, o formulário do outro — tudo numa tela só */
 .contact__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 580px); align-items: start; gap: clamp(40px, 7vw, 130px); }
 /* o formulário-briefing é alto: a chamada acompanha a rolagem ao lado dele (só no computador) */
@@ -843,7 +844,8 @@ button.pf__media-link { width: 100%; padding: 0; border: 0; background: none; fo
 .cform {
   display: grid; gap: 22px;
   padding: clamp(24px, 2.6vw, 36px);
-  background: linear-gradient(160deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.015));
+  /* fundo quase fechado: o anjo do Contato passa atrás só como sombra, sem atrapalhar os campos */
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.015)), rgba(5, 12, 10, 0.9);
   border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: var(--r-lg);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 20px 60px rgba(0, 0, 0, 0.3);

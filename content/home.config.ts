@@ -202,7 +202,7 @@ export const ABOUT = {
  */
 export type Stat = { value: number; unit?: string; label: string };
 export const STATS: Stat[] = [
-  { value: 300, label: "Projetos entregues" },
+  { value: 400, label: "Projetos entregues" },
   { value: 1, unit: "M", label: "Visualizações somadas" },
   { value: 3, label: "Anos filmando e editando" },
 ];
@@ -299,10 +299,10 @@ export type WorkflowStep = { title: string; text: string; photo?: string; focus?
  * Títulos = sugestão inicial (troque à vontade). text vazio = aparece [TEXTO DA ETAPA].
  */
 export const WORKFLOW_DATA: WorkflowStep[] = [
-  { title: "Pré-produção", text: "Tudo começa com uma conversa de 30 minutos a uma hora. A ideia é levar a sua marca para outro patamar, com cara de profissional, mas sem perder o que ela tem de seu. Nessa conversa eu conheço você e a sua marca de verdade: o que você quer alcançar, para quem você fala, qual é a sua voz e a sua imagem.", photo: "/workflow/pre-producao.webp", focus: "45% 40%" },
-  { title: "Captação", text: "No dia da gravação, a gente chega com o roteiro já aprovado. Você só precisa fazer o que combinamos, e dá para gravar vários roteiros na mesma sessão. Se a câmera te trava, eu dirijo cada take com você até sair natural. Para mim, profissional de verdade é isso: sua marca num outro nível, sem parecer forçado.", photo: "/workflow/captacao.webp" },
+  { title: "Pré-produção", text: "Tudo começa com uma conversa de 30 minutos a uma hora. A ideia é levar a sua marca para outro patamar, com cara de profissional, mas sem perder o que ela tem de seu. Nessa conversa eu conheço você e a sua marca de verdade: o que você quer alcançar, para quem você fala, qual é a sua voz e a sua imagem.", photo: "/workflow/captacao.webp" },
+  { title: "Captação", text: "No dia da gravação, a gente chega com o roteiro já aprovado. Você só precisa fazer o que combinamos, e dá para gravar vários roteiros na mesma sessão. Se a câmera te trava, eu dirijo cada take com você até sair natural. Para mim, profissional de verdade é isso: sua marca num outro nível, sem parecer forçado.", photo: "/workflow/pre-producao.webp", focus: "45% 40%" },
   { title: "Edição", text: "Aqui é onde a mágica acontece. Com o material gravado do jeito que combinamos, a edição é a parte em que eu mais me entrego. Muitas ideias aparecem só na hora de montar e fazem o vídeo ganhar uma cara nova, muitas vezes melhor do que o planejado, mas sempre dentro do que a gente definiu.", photo: "/workflow/edicao.webp" },
   { title: "Cor", text: "A cor é o clima do vídeo. Tenho bastante bagagem de referências cinematográficas, então consigo criar a ambientação certa para cada projeto. Nos primeiros segundos, a sensação já está ali, antes mesmo de qualquer fala aparecer.", photo: "/workflow/cor.webp", focus: "66% 58%" },
   { title: "Som", text: "O som é um dos estímulos mais fortes de um vídeo. Trabalho com uma biblioteca profissional, usada por grandes criadores de conteúdo e grandes produtoras, e tem projeto que chega a 10 ou 15 camadas de áudio. É assim que a ambientação fica certa e quem assiste sente que está vivendo junto o que acontece no vídeo.", photo: "/workflow/som.webp", focus: "52% 50%" },
-  { title: "Entrega", text: "Entrego tudo por plataforma digital, já no formato certo para cada rede. Você assiste, avalia e pede os ajustes. As rodadas de revisão variam conforme o projeto, e a gente vai ajustando até chegar na versão final que você quer.", photo: "/workflow/entrega.webp" },
+  { title: "Entrega", text: "Entrego tudo por plataforma digital, já no formato certo para cada rede. Você assiste, avalia e pede os ajustes. As rodadas de revisão variam conforme o projeto, e a gente vai ajustando até chegar na versão final que você quer.", photo: "/workflow/entrega.webp", focus: "58% 55%" },
 ];

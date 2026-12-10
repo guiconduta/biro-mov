@@ -6,6 +6,8 @@ import { ContactForm } from "@/components/site/ContactForm";
 export function Contact({ t }: { t: Strings }) {
   return (
     <section id="contato" className="contact" aria-labelledby="contato-label">
+      {/* o anjo com o arco: a flechada do primeiro passo, mirando a chamada (fundo, só decorativo) */}
+      <div className="contact__bg" aria-hidden />
       <div className="contact__glow" aria-hidden />
 
       {/* duas colunas: a chamada e os contatos diretos de um lado, o formulário do outro */}
