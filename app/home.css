@@ -678,8 +678,12 @@ button.pf__media-link { width: 100%; padding: 0; border: 0; background: none; fo
 }
 
 /* ------------------------------------------------------------ 06 como trabalho (timeline do editor) */
-/* uma tela de altura; a agulha anda por clique (clipes, setas, teclado, arrastar no celular) */
+/* manual: uma tela de altura; a agulha anda por clique (clipes, setas, teclado, arrastar no celular).
+   guiado (1ª descida): a seção fica alta e o palco preso na tela enquanto a rolagem passa pelas etapas */
 .workflow { position: relative; }
+.workflow[data-mode="guided"] { height: calc(var(--n, 6) * 55svh + 100svh); }
+.workflow[data-mode="guided"] .workflow__stage { position: sticky; top: 0; height: 100svh; min-height: 0; padding-top: clamp(84px, 11vh, 120px); }
+@media (max-width: 700px) { .workflow[data-mode="guided"] { height: calc(var(--n, 6) * 45svh + 100svh); } }
 .workflow--empty { height: auto; min-height: 50svh; padding: clamp(80px, 12vw, 180px) var(--pad); }
 .workflow__empty { margin-top: 40px; font-size: 14px; letter-spacing: 0.14em; }
 .workflow__stage {

@@ -126,9 +126,12 @@ polimento Nguyan). Peças antigas são recuperáveis pelo git, não reintroduzir
   **abaixo de 100 MB**, o limite do GitHub; capas `*-capa.webp` = quadros do próprio vídeo).
   Comprimir um vídeo por vez (o PC esquenta). Originais: Raízes no ambiente Vídeos, os outros em
   `Desktop\Exportado Final` e `E:\Biro.mov\PORTIFÓLIO`. Descrição vazia não aparece.
-- "Como trabalho" = timeline de editor com 6 etapas, **navegada por clique** (clipes, setas
-  ‹ ›, teclado, arrastar no celular). Uma tela de altura, **sem rolagem presa** (o sticky
-  antigo foi removido a meu pedido). O "monitor" mostra a foto da etapa em tela cheia
+- "Como trabalho" = timeline de editor com 6 etapas. **Rolagem guiada só na primeira descida**
+  (2026-12-10, pedido meu): a seção prende na tela e a rolagem passa por todas as etapas (todo
+  mundo vê as 6, no celular também); quando chega na última, ela encolhe para uma tela de altura
+  sem pular nada e vira **manual** (clipes, setas ‹ ›, teclado, arrastar no celular). Subir de
+  volta não prende mais. Vale uma vez por aba (`sessionStorage`); quem pula a seção por um link
+  já cai no manual, e quem pede "reduzir movimento" também. O "monitor" mostra a foto da etapa em tela cheia
   (`photo` e `focus` em `WORKFLOW_DATA`, arquivos em `public/workflow/`), com o texto como
   legenda. Timecode fixo no pé da tela (some no hero e quando o Como trabalho cruza o meio
   da tela).

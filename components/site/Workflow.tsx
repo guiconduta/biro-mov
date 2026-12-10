@@ -8,6 +8,9 @@ import { IconArrow } from "@/components/icons";
 const FPS = 24;
 const SECONDS_PER_STEP = 8; // só visual: cada etapa "dura" 8s na régua
 
+/** a passagem guiada acontece uma vez por visita: depois disso a seção fica manual (até fechar a aba) */
+const SEEN_KEY = "biro-como-trabalho-visto";
+
 const pad = (n: number) => String(n).padStart(2, "0");
 function timecode(frames: number) {
   const s = Math.floor(frames / FPS);
@@ -41,14 +44,24 @@ function Wave({ bars }: { bars: number[] }) {
 
 /**
  * "Como trabalho" como a timeline de um editor: as etapas são clipes na trilha de vídeo e a etapa
- * sob a agulha aparece grande no monitor. A navegação é por clique (clipes, setas, teclado ou
- * arrastar no celular) — a seção tem uma tela de altura e não prende a rolagem.
+ * sob a agulha aparece grande no monitor.
+ *
+ * Dois modos (pedido de 2026-12-10):
+ * - **guiado**, na primeira descida: a seção é alta e o palco fica preso na tela; a rolagem "toca" a
+ *   timeline e passa pelas 6 etapas, então todo mundo vê todas.
+ * - **manual**, depois: quando a agulha chega ao fim (ou a pessoa pula a seção por um link), a seção
+ *   encolhe para uma tela de altura, sem pular o que está na tela, e passa a andar por clique (clipes,
+ *   setas, teclado, arrastar no celular). Subir de volta não prende mais. Vale até fechar a aba.
+ * Quem pede "reduzir movimento" já começa no manual.
  */
 export function Workflow({ t }: { t: Strings }) {
   // texto no idioma da página; foto e enquadramento vêm do home.config, etapa por etapa
   const steps = WORKFLOW_DATA.map((s, i) => ({ ...s, ...t.how.steps[i] }));
   const n = steps.length;
+  const sectionRef = useRef<HTMLElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
+  const modeRef = useRef<"guided" | "manual">("guided");
+  const [mode, setMode] = useState<"guided" | "manual">("guided");
   const tcRef = useRef<HTMLSpanElement>(null);
   const pRef = useRef(n ? 0.5 / n : 0); // posição atual da agulha (0–1)
   const rafRef = useRef(0);
@@ -68,10 +81,82 @@ export function Workflow({ t }: { t: Strings }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [n]);
 
+  // modo guiado: a rolagem move a agulha; no fim, a seção vira manual
+  useEffect(() => {
+    const sec = sectionRef.current;
+    if (!sec || !n) return;
+    let raf = 0;
+    let last = -1;
+
+    const toManual = () => {
+      if (modeRef.current === "manual") return;
+      const r = sec.getBoundingClientRect();
+      const oldH = sec.offsetHeight;
+      modeRef.current = "manual";
+      sec.dataset.mode = "manual"; // já encolhe agora, antes do React, para corrigir a rolagem no mesmo quadro
+      const newH = sec.offsetHeight;
+      // se a seção já começou acima da tela, compensa o encolhimento para nada pular:
+      // no fim da passagem, o palco continua exatamente onde estava; se a pessoa pulou a seção, o que
+      // está na tela continua no lugar
+      if (r.top < 0) window.scrollBy({ top: r.bottom > 0 ? r.top : newH - oldH, behavior: "instant" as ScrollBehavior });
+      try {
+        sessionStorage.setItem(SEEN_KEY, "1");
+      } catch {}
+      const idx = last < 0 ? 0 : last;
+      paint((idx + 0.5) / n);
+      setActive(idx);
+      setMode("manual");
+    };
+
+    const update = () => {
+      raf = 0;
+      if (modeRef.current !== "guided") return;
+      const r = sec.getBoundingClientRect();
+      if (r.bottom <= 0) return toManual(); // passou direto (link do menu, salto)
+      const total = sec.offsetHeight - window.innerHeight;
+      const p = total > 0 ? Math.min(1, Math.max(0, -r.top / total)) : 0;
+      paint(p);
+      const idx = Math.min(n - 1, Math.floor(p * n));
+      if (idx !== last) {
+        last = idx;
+        setActive(idx);
+      }
+      if (p >= 1) toManual(); // viu a última etapa: daqui em diante é manual
+    };
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(update);
+    };
+
+    let seen = false;
+    try {
+      seen = sessionStorage.getItem(SEEN_KEY) === "1";
+    } catch {}
+    if (seen || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      toManual();
+      return;
+    }
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [n]);
   // a agulha corre até o meio do clipe escolhido, como num "jump" do editor
   const goTo = (i: number) => {
     if (!n) return;
     const idx = Math.max(0, Math.min(n - 1, i));
+    // no guiado, clicar numa etapa rola a página até ela (a rolagem é quem manda na agulha)
+    const sec = sectionRef.current;
+    if (modeRef.current === "guided" && sec) {
+      const top = sec.getBoundingClientRect().top + window.scrollY;
+      const total = sec.offsetHeight - window.innerHeight;
+      window.scrollTo({ top: top + ((idx + 0.5) / n) * total, behavior: "smooth" });
+      return;
+    }
     setActive(idx);
     const from = pRef.current;
     const to = (idx + 0.5) / n;
@@ -128,7 +213,9 @@ export function Workflow({ t }: { t: Strings }) {
   return (
     <section
       id="como-trabalho"
+      ref={sectionRef}
       className="workflow"
+      data-mode={mode}
       aria-labelledby="workflow-label"
       style={{ "--n": n } as CSSProperties}
       data-timeline-takeover
