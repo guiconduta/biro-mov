@@ -203,7 +203,7 @@
     "tier": "portfolio",
     "grade": null,
     "featured": false,
-    "order": 10,
+    "order": 17,
     "status": "published"
   },
   {
@@ -249,7 +249,7 @@
     "tier": "portfolio",
     "grade": null,
     "featured": false,
-    "order": 12,
+    "order": 20,
     "status": "published"
   },
   {
@@ -272,7 +272,7 @@
     "tier": "portfolio",
     "grade": null,
     "featured": false,
-    "order": 13,
+    "order": 14,
     "status": "published"
   },
   {
@@ -285,7 +285,7 @@
     "thumbnail": "https://i.ytimg.com/vi/t-RBJg0dyN0/hqdefault.jpg",
     "clientId": "tabua-cronologica",
     "projectId": "tabua-reels",
-    "category": "social-films",
+    "category": "reels-virais",
     "format": "9:16",
     "durationSec": 40,
     "tags": [],
@@ -296,7 +296,7 @@
     "tier": "portfolio",
     "grade": null,
     "featured": false,
-    "order": 14,
+    "order": 10,
     "status": "published"
   },
   {
@@ -309,7 +309,7 @@
     "thumbnail": "https://i.ytimg.com/vi/0A6YwPXvsZc/hqdefault.jpg",
     "clientId": "tabua-cronologica",
     "projectId": "tabua-reels",
-    "category": "social-films",
+    "category": "reels-virais",
     "format": "9:16",
     "durationSec": 50,
     "tags": [],
@@ -333,57 +333,9 @@
     "thumbnail": "https://i.ytimg.com/vi/Kd1GG35nTC0/hqdefault.jpg",
     "clientId": "tabua-cronologica",
     "projectId": "tabua-reels",
-    "category": "social-films",
+    "category": "reels-virais",
     "format": "9:16",
     "durationSec": 83,
-    "tags": [],
-    "role": [
-      "direção",
-      "edição"
-    ],
-    "tier": "portfolio",
-    "grade": null,
-    "featured": false,
-    "order": 16,
-    "status": "published"
-  },
-  {
-    "id": "v17",
-    "youtubeId": "kZIfb1hjWQA",
-    "url": "https://www.youtube.com/watch?v=kZIfb1hjWQA",
-    "title": "Reel Elaborado - Tábua Cronológica da Bíblia v4",
-    "description": "",
-    "poster": null,
-    "thumbnail": "https://i.ytimg.com/vi/kZIfb1hjWQA/hqdefault.jpg",
-    "clientId": "tabua-cronologica",
-    "projectId": "tabua-reels",
-    "category": "social-films",
-    "format": "9:16",
-    "durationSec": 50,
-    "tags": [],
-    "role": [
-      "direção",
-      "edição"
-    ],
-    "tier": "portfolio",
-    "grade": null,
-    "featured": false,
-    "order": 17,
-    "status": "published"
-  },
-  {
-    "id": "v18",
-    "youtubeId": "8xNfiIyig40",
-    "url": "https://www.youtube.com/watch?v=8xNfiIyig40",
-    "title": "Reel Elaborado - Tábua Cronológica da Bíblia v5",
-    "description": "",
-    "poster": null,
-    "thumbnail": "https://i.ytimg.com/vi/8xNfiIyig40/hqdefault.jpg",
-    "clientId": "tabua-cronologica",
-    "projectId": "tabua-reels",
-    "category": "social-films",
-    "format": "9:16",
-    "durationSec": 62,
     "tags": [],
     "role": [
       "direção",
@@ -396,6 +348,54 @@
     "status": "published"
   },
   {
+    "id": "v17",
+    "youtubeId": "kZIfb1hjWQA",
+    "url": "https://www.youtube.com/watch?v=kZIfb1hjWQA",
+    "title": "Reel Elaborado - Tábua Cronológica da Bíblia v4",
+    "description": "",
+    "poster": null,
+    "thumbnail": "https://i.ytimg.com/vi/kZIfb1hjWQA/hqdefault.jpg",
+    "clientId": "tabua-cronologica",
+    "projectId": "tabua-reels",
+    "category": "reels-virais",
+    "format": "9:16",
+    "durationSec": 50,
+    "tags": [],
+    "role": [
+      "direção",
+      "edição"
+    ],
+    "tier": "portfolio",
+    "grade": null,
+    "featured": false,
+    "order": 22,
+    "status": "published"
+  },
+  {
+    "id": "v18",
+    "youtubeId": "8xNfiIyig40",
+    "url": "https://www.youtube.com/watch?v=8xNfiIyig40",
+    "title": "Reel Elaborado - Tábua Cronológica da Bíblia v5",
+    "description": "",
+    "poster": null,
+    "thumbnail": "https://i.ytimg.com/vi/8xNfiIyig40/hqdefault.jpg",
+    "clientId": "tabua-cronologica",
+    "projectId": "tabua-reels",
+    "category": "reels-virais",
+    "format": "9:16",
+    "durationSec": 62,
+    "tags": [],
+    "role": [
+      "direção",
+      "edição"
+    ],
+    "tier": "portfolio",
+    "grade": null,
+    "featured": false,
+    "order": 12,
+    "status": "published"
+  },
+  {
     "id": "v19",
     "youtubeId": "2spEHFspti8",
     "url": "https://www.youtube.com/watch?v=2spEHFspti8",
@@ -405,57 +405,9 @@
     "thumbnail": "https://i.ytimg.com/vi/2spEHFspti8/hqdefault.jpg",
     "clientId": "tabua-cronologica",
     "projectId": "tabua-reels",
-    "category": "social-films",
+    "category": "reels-virais",
     "format": "9:16",
     "durationSec": 53,
-    "tags": [],
-    "role": [
-      "direção",
-      "edição"
-    ],
-    "tier": "portfolio",
-    "grade": null,
-    "featured": false,
-    "order": 19,
-    "status": "published"
-  },
-  {
-    "id": "v20",
-    "youtubeId": "kRGNs4_Kezc",
-    "url": "https://www.youtube.com/watch?v=kRGNs4_Kezc",
-    "title": "Reel Elaborado - Tábua Cronológica da Bíblia (HOOK SÉRIE)",
-    "description": "",
-    "poster": null,
-    "thumbnail": "https://i.ytimg.com/vi/kRGNs4_Kezc/hqdefault.jpg",
-    "clientId": "tabua-cronologica",
-    "projectId": "tabua-reels",
-    "category": "social-films",
-    "format": "9:16",
-    "durationSec": 53,
-    "tags": [],
-    "role": [
-      "direção",
-      "edição"
-    ],
-    "tier": "portfolio",
-    "grade": null,
-    "featured": false,
-    "order": 20,
-    "status": "published"
-  },
-  {
-    "id": "v21",
-    "youtubeId": "lwqUkS91BHA",
-    "url": "https://www.youtube.com/watch?v=lwqUkS91BHA",
-    "title": "Reel Elaborado - Tábua Cronológica da Bíblia (Hook Igão v2)",
-    "description": "",
-    "poster": null,
-    "thumbnail": "https://i.ytimg.com/vi/lwqUkS91BHA/hqdefault.jpg",
-    "clientId": "tabua-cronologica",
-    "projectId": "tabua-reels",
-    "category": "social-films",
-    "format": "9:16",
-    "durationSec": 59,
     "tags": [],
     "role": [
       "direção",
@@ -468,6 +420,54 @@
     "status": "published"
   },
   {
+    "id": "v20",
+    "youtubeId": "kRGNs4_Kezc",
+    "url": "https://www.youtube.com/watch?v=kRGNs4_Kezc",
+    "title": "Reel Elaborado - Tábua Cronológica da Bíblia (HOOK SÉRIE)",
+    "description": "",
+    "poster": null,
+    "thumbnail": "https://i.ytimg.com/vi/kRGNs4_Kezc/hqdefault.jpg",
+    "clientId": "tabua-cronologica",
+    "projectId": "tabua-reels",
+    "category": "reels-virais",
+    "format": "9:16",
+    "durationSec": 53,
+    "tags": [],
+    "role": [
+      "direção",
+      "edição"
+    ],
+    "tier": "portfolio",
+    "grade": null,
+    "featured": false,
+    "order": 13,
+    "status": "published"
+  },
+  {
+    "id": "v21",
+    "youtubeId": "lwqUkS91BHA",
+    "url": "https://www.youtube.com/watch?v=lwqUkS91BHA",
+    "title": "Reel Elaborado - Tábua Cronológica da Bíblia (Hook Igão v2)",
+    "description": "",
+    "poster": null,
+    "thumbnail": "https://i.ytimg.com/vi/lwqUkS91BHA/hqdefault.jpg",
+    "clientId": "tabua-cronologica",
+    "projectId": "tabua-reels",
+    "category": "reels-virais",
+    "format": "9:16",
+    "durationSec": 59,
+    "tags": [],
+    "role": [
+      "direção",
+      "edição"
+    ],
+    "tier": "portfolio",
+    "grade": null,
+    "featured": false,
+    "order": 16,
+    "status": "published"
+  },
+  {
     "id": "v22",
     "youtubeId": "HvcC91MC-2M",
     "url": "https://www.youtube.com/watch?v=HvcC91MC-2M",
@@ -477,7 +477,7 @@
     "thumbnail": "https://i.ytimg.com/vi/HvcC91MC-2M/hqdefault.jpg",
     "clientId": "tabua-cronologica",
     "projectId": "tabua-reels",
-    "category": "social-films",
+    "category": "reels-virais",
     "format": "9:16",
     "durationSec": 47,
     "tags": [],
@@ -488,7 +488,7 @@
     "tier": "portfolio",
     "grade": null,
     "featured": false,
-    "order": 22,
+    "order": 19,
     "status": "published"
   },
   {

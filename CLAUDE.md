@@ -175,7 +175,8 @@ polimento Nguyan). Peças antigas são recuperáveis pelo git, não reintroduzir
   Comerciais. Ordem, nomes e explicações em português ficam em `scripts/build-seed.mjs` (gera
   `content/categories.json`); inglês e espanhol em `workPage.categories`/`catInfo` de
   `i18n.en.ts`/`i18n.es.ts`. Categoria sem vídeo não aparece na roleta. Reels virais = os reels do Guima
-  (cadastrado como cliente "Guilherme Matilha");
+  (cadastrado como cliente "Guilherme Matilha") e os da Tábua Cronológica (desde 2026-12-11),
+  **misturados** numa ordem fixa (`REELS_MIX` em `build-seed.mjs`), não um cliente atrás do outro;
   "Projetos especiais" saiu da roleta e o vídeo dela só aparece em Todas. A separação dos vídeos
   por categoria é minha, feita à mão. Capas do YouTube `oar2.jpg` com fallback maxres/sd/hq.
 - Clientes: logos brancos em `public/clients/`, marquee que não pausa no hover.

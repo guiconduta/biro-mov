@@ -113,15 +113,15 @@ const rows = [
   [12, "jVQWTvj-Upk", "Edição - Guilherme Matilha (Pitbull Reels 03)", 0, "guilherme-matilha", "reels-virais", "gm-agitacao-reels", "e"],
   [13, "hjTAhYNV8ZE", "Edição - Guilherme Matilha (Oportunista Reels 02)", 0, "guilherme-matilha", "reels-virais", "gm-agitacao-reels", "e"],
 
-  [14, "t-RBJg0dyN0", "Reel Elaborado - Tábua Cronológica da Bíblia v1", 40, "tabua-cronologica", "social-films", "tabua-reels", "de"],
-  [15, "0A6YwPXvsZc", "Reel Elaborado - Tábua Cronológica da Bíblia v2", 50, "tabua-cronologica", "social-films", "tabua-reels", "de"],
-  [16, "Kd1GG35nTC0", "Reel Elaborado - Tábua Cronológica da Bíblia v3", 83, "tabua-cronologica", "social-films", "tabua-reels", "de"],
-  [17, "kZIfb1hjWQA", "Reel Elaborado - Tábua Cronológica da Bíblia v4", 50, "tabua-cronologica", "social-films", "tabua-reels", "de"],
-  [18, "8xNfiIyig40", "Reel Elaborado - Tábua Cronológica da Bíblia v5", 62, "tabua-cronologica", "social-films", "tabua-reels", "de"],
-  [19, "2spEHFspti8", "Reel Elaborado - Tábua Cronológica da Bíblia v6", 53, "tabua-cronologica", "social-films", "tabua-reels", "de"],
-  [20, "kRGNs4_Kezc", "Reel Elaborado - Tábua Cronológica da Bíblia (HOOK SÉRIE)", 53, "tabua-cronologica", "social-films", "tabua-reels", "de"],
-  [21, "lwqUkS91BHA", "Reel Elaborado - Tábua Cronológica da Bíblia (Hook Igão v2)", 59, "tabua-cronologica", "social-films", "tabua-reels", "de"],
-  [22, "HvcC91MC-2M", "Tábua Cronológica - Histórias Marcantes v2", 47, "tabua-cronologica", "social-films", "tabua-reels", "de"],
+  [14, "t-RBJg0dyN0", "Reel Elaborado - Tábua Cronológica da Bíblia v1", 40, "tabua-cronologica", "reels-virais", "tabua-reels", "de"],
+  [15, "0A6YwPXvsZc", "Reel Elaborado - Tábua Cronológica da Bíblia v2", 50, "tabua-cronologica", "reels-virais", "tabua-reels", "de"],
+  [16, "Kd1GG35nTC0", "Reel Elaborado - Tábua Cronológica da Bíblia v3", 83, "tabua-cronologica", "reels-virais", "tabua-reels", "de"],
+  [17, "kZIfb1hjWQA", "Reel Elaborado - Tábua Cronológica da Bíblia v4", 50, "tabua-cronologica", "reels-virais", "tabua-reels", "de"],
+  [18, "8xNfiIyig40", "Reel Elaborado - Tábua Cronológica da Bíblia v5", 62, "tabua-cronologica", "reels-virais", "tabua-reels", "de"],
+  [19, "2spEHFspti8", "Reel Elaborado - Tábua Cronológica da Bíblia v6", 53, "tabua-cronologica", "reels-virais", "tabua-reels", "de"],
+  [20, "kRGNs4_Kezc", "Reel Elaborado - Tábua Cronológica da Bíblia (HOOK SÉRIE)", 53, "tabua-cronologica", "reels-virais", "tabua-reels", "de"],
+  [21, "lwqUkS91BHA", "Reel Elaborado - Tábua Cronológica da Bíblia (Hook Igão v2)", 59, "tabua-cronologica", "reels-virais", "tabua-reels", "de"],
+  [22, "HvcC91MC-2M", "Tábua Cronológica - Histórias Marcantes v2", 47, "tabua-cronologica", "reels-virais", "tabua-reels", "de"],
 
   [23, "tXu3kfJEH-I", "Entrevista - Dia dos Namorados 01", 160, "amanda-linz", "interviews", "amanda-entrevistas", "de"],
   [24, "quZub2CGNPU", "Entrevista - Dia dos Namorados 02", 165, "amanda-linz", "interviews", "amanda-entrevistas", "de"],
@@ -178,6 +178,13 @@ const rows = [
 ];
 
 const AI_HIDDEN = new Set([61, 62, 63]);
+/**
+ * Reels virais (2026-12-11): Guima e Tábua Cronológica misturados, em vez de um cliente inteiro e
+ * depois o outro. Ordem fixa (a mesma para todo mundo): número da linha, na sequência em que aparecem.
+ * Depois eu escolho quais ficam e quais saem.
+ */
+const REELS_MIX = [14, 11, 18, 20, 13, 15, 21, 10, 16, 22, 12, 19, 17];
+const reelsOrder = new Map(REELS_MIX.map((num, i) => [num, 10 + i]));
 /** vídeos deitados (16:9): só aparecem na aba VSL */
 const HORIZONTAL = new Set([59, 64, 65]);
 
@@ -201,7 +208,7 @@ const videos = rows.map(([num, yt, title, dur, clientId, category, projectId, ro
     tier: hidden ? "archive" : "portfolio", // "selected" = curadoria posterior
     grade: null, // A/B/C — curadoria posterior, nunca público
     featured: false,
-    order: num,
+    order: reelsOrder.get(num) ?? num,
     status: hidden ? "hidden" : "published",
   };
 });
