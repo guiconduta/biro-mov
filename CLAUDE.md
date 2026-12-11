@@ -164,12 +164,14 @@ polimento Nguyan). Peças antigas são recuperáveis pelo git, não reintroduzir
   material. **Sem orçamento nem valores no site** (pedido meu): preço só na conversa.
   Envia por WhatsApp com a mensagem já organizada; em inglês e espanhol há também enviar por
   e-mail.
-- `/work` = palco 3D de cartões 9:16 flutuando, **só vídeos verticais** (a página filtra
-  `format === "9:16"`).
+- `/work` = palco 3D de cartões 9:16 flutuando, só vídeos verticais, **com uma exceção: a aba VSL**
+  (2026-12-11, pedido meu): os vídeos deitados (16:9, `HORIZONTAL` em `build-seed.mjs`) só aparecem
+  nela, e o palco vira horizontal (`data-shape="wide"`). "Todas" continua só com os em pé. VSL hoje:
+  GPS Viagem (LEAD), Matilha Equilibrada e Festival Parental.
   No topo, **roleta de categorias** (2026-12-04, pedido meu): título da vez grande no centro, os
   vizinhos menores girando para os lados (setas, clique, arrastar), e embaixo uma explicação de até
   duas linhas do que é aquele tipo de vídeo. Ordem: Comerciais, Marca / Institucional, Histórias de
-  vida, Entrevistas, Imobiliário, Reels virais, Automotivo e **Todas por último**; a página abre em
+  vida, Entrevistas, Imobiliário, Reels virais, VSL, Automotivo e **Todas por último**; a página abre em
   Comerciais. Ordem, nomes e explicações em português ficam em `scripts/build-seed.mjs` (gera
   `content/categories.json`); inglês e espanhol em `workPage.categories`/`catInfo` de
   `i18n.en.ts`/`i18n.es.ts`. Categoria sem vídeo não aparece na roleta. Reels virais = os reels do Guima

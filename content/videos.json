@@ -1365,11 +1365,12 @@
     "thumbnail": "https://i.ytimg.com/vi/7FmQKM3grIU/hqdefault.jpg",
     "clientId": "gps-viagem",
     "projectId": null,
-    "category": "commercial-sales",
-    "format": "9:16",
-    "durationSec": 162,
+    "category": "vsl",
+    "format": "16:9",
+    "durationSec": 161,
     "tags": [],
     "role": [
+      "gravação",
       "direção",
       "edição"
     ],
@@ -1474,5 +1475,54 @@
     "featured": false,
     "order": 63,
     "status": "hidden"
+  },
+  {
+    "id": "v64",
+    "youtubeId": "T9l7ntkyEI8",
+    "url": "https://www.youtube.com/watch?v=T9l7ntkyEI8",
+    "title": "VSL - Matilha Equilibrada",
+    "description": "",
+    "poster": null,
+    "thumbnail": "https://i.ytimg.com/vi/T9l7ntkyEI8/hqdefault.jpg",
+    "clientId": "matilha-equilibrada",
+    "projectId": null,
+    "category": "vsl",
+    "format": "16:9",
+    "durationSec": 345,
+    "tags": [],
+    "role": [
+      "direção",
+      "edição"
+    ],
+    "tier": "portfolio",
+    "grade": null,
+    "featured": false,
+    "order": 64,
+    "status": "published"
+  },
+  {
+    "id": "v65",
+    "youtubeId": "IlaINvBlArg",
+    "url": "https://www.youtube.com/watch?v=IlaINvBlArg",
+    "title": "VSL - Festival Parental",
+    "description": "",
+    "poster": null,
+    "thumbnail": "https://i.ytimg.com/vi/IlaINvBlArg/hqdefault.jpg",
+    "clientId": "festival-parental",
+    "projectId": null,
+    "category": "vsl",
+    "format": "16:9",
+    "durationSec": 300,
+    "tags": [],
+    "role": [
+      "gravação",
+      "direção",
+      "edição"
+    ],
+    "tier": "portfolio",
+    "grade": null,
+    "featured": false,
+    "order": 65,
+    "status": "published"
   }
 ]

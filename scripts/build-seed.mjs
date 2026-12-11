@@ -33,6 +33,8 @@ const categories = [
   ["interviews", "Entrevistas", "Um jeito simples de gravar entrevistas longas, sobre qualquer assunto. Os vídeos promocionais feitos a partir delas também entram aqui."],
   ["real-estate-architecture", "Imobiliário", "Para corretores, imobiliárias e construtoras. O imóvel aparece com espaço, luz e acabamento no ritmo certo, para quem assiste já se imaginar ali dentro."],
   ["reels-virais", "Reels virais", "Vídeos curtos, em pé ou deitados, quase sempre com alguém falando para a câmera. Roteiro escrito para prender, cenas que mudam o tempo todo e efeitos sonoros, pensados para viralizar."],
+  // VSL: os vídeos deitados (16:9); na roleta o palco vira horizontal (texto aprovado em 2026-12-11)
+  ["vsl", "VSL", "Vídeos de vendas: um roteiro que prende do primeiro segundo até a oferta, com a edição puxando o ritmo para quem assiste chegar no fim pronto para comprar."],
   ["automotive", "Automotivo", "Para quem trabalha com carros. O vídeo mostra o cuidado com o carro e o resultado final, e deixa à vista o valor que existe no serviço."],
   // fora da roleta (o vídeo dela só aparece em "Todas")
   ["special-projects", "Projetos especiais", "Fora das caixas acima: curso, experimental, autoral.", false],
@@ -55,6 +57,7 @@ const clients = [
   ["maquiare", "Maquiare"],
   ["matilha-equilibrada", "Matilha Equilibrada"],
   ["credigil", "Credígil"],
+  ["festival-parental", "Festival Parental"],
 ].map(([id, name], i) => ({
   id,
   name,
@@ -93,7 +96,7 @@ const projects = [
  * roleKey: "e" = ["edição"]  ·  "de" = ["direção","edição"]
  * tier "portfolio" e status "published" em todos, exceto IA (archive/hidden).
  */
-const R = { e: ["edição"], de: ["direção", "edição"] };
+const R = { e: ["edição"], de: ["direção", "edição"], gde: ["gravação", "direção", "edição"] };
 const rows = [
   [1, "kGig_W2sPYw", "Edição - Sol de Inverno v2 (Gabi Silva)", 63, "gabi-silva", "social-films", "gabi-reels", "e"],
   [2, "Bda1f9YJ1A4", "Edição - Sol de Inverno (Gabi Silva)", 72, "gabi-silva", "social-films", "gabi-reels", "e"],
@@ -162,15 +165,21 @@ const rows = [
 
   [57, "LVEKgRyPY_Y", "Projeto Simples - Treino v1", 49, "base-academia", "commercial-sales", null, "de"],
   [58, "Fcl4AVosEeE", "Reel Corporativo - Dra. Juliana v1", 36, "dra-juliana", "brand-institutional", null, "de"],
-  [59, "7FmQKM3grIU", "VSL - GPS Viagem (LEAD)", 162, "gps-viagem", "commercial-sales", null, "de"],
+  [59, "7FmQKM3grIU", "VSL - GPS Viagem (LEAD)", 161, "gps-viagem", "vsl", null, "gde"],
   [60, "6VOL09C9pzQ", "Curso - Maquiare (Introdução aos Módulos)", 17, "maquiare", "special-projects", null, "de"],
 
   [61, "WnjdnNbnExs", "Reel IA - Credígil v1", 48, "credigil", "commercial-sales", null, "de"],
   [62, "iLAP0jr_0OQ", "Reel IA - Credígil v2", 37, "credigil", "commercial-sales", null, "de"],
   [63, "-jInY3EH8xs", "Reel IA - Credígil v3", 48, "credigil", "commercial-sales", null, "de"],
+
+  // VSL (horizontais, 16:9) — funções confirmadas em 2026-12-11
+  [64, "T9l7ntkyEI8", "VSL - Matilha Equilibrada", 345, "matilha-equilibrada", "vsl", null, "de"],
+  [65, "IlaINvBlArg", "VSL - Festival Parental", 300, "festival-parental", "vsl", null, "gde"],
 ];
 
 const AI_HIDDEN = new Set([61, 62, 63]);
+/** vídeos deitados (16:9): só aparecem na aba VSL */
+const HORIZONTAL = new Set([59, 64, 65]);
 
 const videos = rows.map(([num, yt, title, dur, clientId, category, projectId, roleKey]) => {
   const hidden = AI_HIDDEN.has(num);
@@ -185,7 +194,7 @@ const videos = rows.map(([num, yt, title, dur, clientId, category, projectId, ro
     clientId,
     projectId,
     category,
-    format: "9:16",
+    format: HORIZONTAL.has(num) ? "16:9" : "9:16",
     durationSec: dur, // 0 = desconhecido
     tags: [],
     role: R[roleKey],

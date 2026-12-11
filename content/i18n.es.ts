@@ -101,9 +101,10 @@ export const ES: Strings = {
   workPage: {
     all: "Todas", categoryGroup: "Categoría", queue: "Fila de videos", videos: "Videos", category: "Categoría", role: "Rol", duration: "Duración", format: "Formato",
     prev: "Video anterior", next: "Siguiente video", position: "Posición en la fila de videos", play: "Reproducir", goTo: "Ir a",
-    roles: {"edição": "Edición", "direção": "Dirección"},
-    categories: {"commercial-sales": "Comerciales", "brand-institutional": "Marca / Institucional", "social-films": "Historias de vida", "interviews": "Entrevistas", "real-estate-architecture": "Inmobiliario", "reels-virais": "Reels virales", "automotive": "Automotriz", "special-projects": "Proyectos especiales"},
+    roles: {"edição": "Edición", "direção": "Dirección", "gravação": "Grabación"},
+    categories: {"commercial-sales": "Comerciales", "brand-institutional": "Marca / Institucional", "social-films": "Historias de vida", "interviews": "Entrevistas", "real-estate-architecture": "Inmobiliario", "reels-virais": "Reels virales", "vsl": "VSL", "automotive": "Automotriz", "special-projects": "Proyectos especiales"},
     catInfo: {
+      "vsl": "Videos de ventas: un guion que atrapa desde el primer segundo hasta la oferta, con una edición que marca el ritmo para que quien mira llegue al final listo para comprar.",
       "commercial-sales": "Cobertura de eventos, espacios comerciales y servicios en plena acción, grabados en el lugar. Sin narración: solo grabación, storytelling y edición.",
       "brand-institutional": "Videos con guion sobre el servicio que ofreces y el problema que resuelve. Aquí el guion sirve para explicar, no necesariamente para contar una historia.",
       "social-films": "Tu historia, o un momento especial que quieres compartir. Yo grabo ese momento y construyo la narrativa a partir de él.",

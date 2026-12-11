@@ -11,6 +11,11 @@
   padding: clamp(88px, 11vh, 120px) var(--pad) clamp(18px, 3.5vh, 36px);
 }
 
+/* aba VSL: vídeos deitados. O cartão vira 16:9 e quem manda é a largura (cabe entre os painéis) */
+.wk[data-shape="wide"] { --cw: min(46vw, 880px, calc(58svh * 16 / 9)); --ch: calc(var(--cw) * 9 / 16); }
+@media (max-width: 1180px) { .wk[data-shape="wide"] { --cw: min(78vw, 760px); } }
+@media (max-width: 700px) { .wk[data-shape="wide"] { --cw: 80vw; } }
+
 /* ------------------------------------------------------------ topo: roleta de categorias */
 .wk__head { display: grid; justify-items: center; gap: clamp(8px, 1.4vh, 14px); position: relative; z-index: 30; text-align: center; }
 .wk__wheel { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 12px; width: min(1180px, 100%); }

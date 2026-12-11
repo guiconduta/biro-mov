@@ -18,7 +18,8 @@ const duration = (s: number) => `${Math.floor(s / 60)}:${pad(s % 60)}`;
  */
 function covers(v: PublicVideo) {
   const yt = (name: string) => `https://i.ytimg.com/vi/${v.youtubeId}/${name}.jpg`;
-  const list = [yt("oar2"), yt("maxresdefault"), yt("sddefault"), v.thumbnail];
+  // vídeo deitado não tem o quadro vertical (oar2): começa pela capa grande comum
+  const list = v.format === "16:9" ? [yt("maxresdefault"), yt("sddefault"), v.thumbnail] : [yt("oar2"), yt("maxresdefault"), yt("sddefault"), v.thumbnail];
   return v.poster ? [v.poster, ...list] : list;
 }
 
@@ -70,6 +71,8 @@ export function WorkStage({
   /** textos da página no idioma dela (categorias e funções traduzidas pelo id) */
   t: Strings["workPage"];
 }) {
+  // "Todas" junta só os vídeos em pé; os deitados (VSL) ficam na aba deles, com o palco horizontal
+  const upright = useMemo(() => videos.filter((v) => v.format !== "16:9"), [videos]);
   const clientName = useMemo(() => new Map(clients.map((c) => [c.id, c.name])), [clients]);
   const catLabel = useMemo(() => new Map(categories.map((c) => [c.id, t.categories[c.id] ?? c.label])), [categories, t]);
   const counts = useMemo(() => {
@@ -83,9 +86,9 @@ export function WorkStage({
       ...categories
         .filter((c) => counts.has(c.id))
         .map((c) => ({ id: c.id, label: catLabel.get(c.id) ?? c.label, info: t.catInfo[c.id] ?? c.description, n: counts.get(c.id) ?? 0 })),
-      { id: ALL, label: t.all, info: t.allInfo, n: videos.length },
+      { id: ALL, label: t.all, info: t.allInfo, n: upright.length },
     ],
-    [categories, counts, catLabel, t, videos.length],
+    [categories, counts, catLabel, t, upright.length],
   );
 
   const [cat, setCat] = useState(() => tabs[0].id);
@@ -102,7 +105,9 @@ export function WorkStage({
 
   const ci = Math.max(0, tabs.findIndex((x) => x.id === cat));
   const tab = tabs[ci];
-  const list = useMemo(() => (cat === ALL ? videos : videos.filter((v) => v.category === cat)), [videos, cat]);
+  const list = useMemo(() => (cat === ALL ? upright : videos.filter((v) => v.category === cat)), [videos, upright, cat]);
+  /** a fila da vez é de vídeos deitados: cartões 16:9 */
+  const wide = list.length > 0 && list.every((v) => v.format === "16:9");
   const n = list.length;
   const cur = list[Math.min(idx, n - 1)];
 
@@ -132,8 +137,8 @@ export function WorkStage({
     if (hit && useCat && useCat !== ALL && hit.category !== useCat) useCat = "";
     if (!useCat) useCat = hit ? (has(hit.category) ? hit.category : ALL) : tabs[0].id;
     setCat(useCat);
-    if (hit) setIdx(Math.max(0, (useCat === ALL ? videos : videos.filter((v) => v.category === useCat)).indexOf(hit)));
-  }, [videos, tabs]);
+    if (hit) setIdx(Math.max(0, (useCat === ALL ? upright : videos.filter((v) => v.category === useCat)).indexOf(hit)));
+  }, [videos, upright, tabs]);
 
   useEffect(() => {
     if (!cur) return;
@@ -247,7 +252,7 @@ export function WorkStage({
   const around = list.slice(from, from + 5);
 
   return (
-    <div className="wk">
+    <div className="wk" data-shape={wide ? "wide" : undefined}>
       <div className="wk__head">
         <h1 className="label">{heading}</h1>
         <div className="wk__wheel" role="group" aria-label={t.categoryGroup}>
