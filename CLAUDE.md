@@ -167,11 +167,15 @@ polimento Nguyan). Peças antigas são recuperáveis pelo git, não reintroduzir
 - `/work` = palco 3D de cartões 9:16 flutuando, só vídeos verticais, **com uma exceção: a aba VSL**
   (2026-12-11, pedido meu): os vídeos deitados (16:9, `HORIZONTAL` em `build-seed.mjs`) só aparecem
   nela, e o palco vira horizontal (`data-shape="wide"`). "Todas" continua só com os em pé. VSL hoje:
-  GPS Viagem (LEAD), Matilha Equilibrada e Festival Parental.
+  GPS Viagem (LEAD), Matilha Equilibrada e Festival Parental. Mesmo esquema na aba **Documentários**
+  (2026-12-11): Raízes, Yndorfinados, Encerramento do Pátio e Festival de Dança, que tocam o
+  **arquivo do próprio site** (`file` no catálogo = os mp4 de `public/videos/` da grade da Home, com a
+  capa de lá). Raízes e Yndorfinados ainda não estão no YouTube (`youtubeId` vazio = sem "Abrir no
+  YouTube"); quando eu subir, é só pôr o id na linha deles em `build-seed.mjs`.
   No topo, **roleta de categorias** (2026-12-04, pedido meu): título da vez grande no centro, os
   vizinhos menores girando para os lados (setas, clique, arrastar), e embaixo uma explicação de até
   duas linhas do que é aquele tipo de vídeo. Ordem: Comerciais, Marca / Institucional, Histórias de
-  vida, Entrevistas, Imobiliário, Reels virais, VSL, Automotivo e **Todas por último**; a página abre em
+  vida, Entrevistas, Imobiliário, Reels virais, Documentários, VSL, Automotivo e **Todas por último**; a página abre em
   Comerciais. Ordem, nomes e explicações em português ficam em `scripts/build-seed.mjs` (gera
   `content/categories.json`); inglês e espanhol em `workPage.categories`/`catInfo` de
   `i18n.en.ts`/`i18n.es.ts`. Categoria sem vídeo não aparece na roleta. Reels virais = os reels do Guima

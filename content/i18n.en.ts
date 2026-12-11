@@ -102,8 +102,9 @@ export const EN: Strings = {
     all: "All", categoryGroup: "Category", queue: "Video queue", videos: "Videos", category: "Category", role: "Role", duration: "Duration", format: "Format",
     prev: "Previous video", next: "Next video", position: "Position in the video queue", play: "Play", goTo: "Go to",
     roles: {"edição": "Editing", "direção": "Direction", "gravação": "Filming"},
-    categories: {"commercial-sales": "Commercial Ads", "brand-institutional": "Brand / Institutional", "social-films": "Social Films", "interviews": "Interviews", "real-estate-architecture": "Real Estate", "reels-virais": "Viral Reels", "vsl": "VSL", "automotive": "Automotive", "special-projects": "Special Projects"},
+    categories: {"commercial-sales": "Commercial Ads", "brand-institutional": "Brand / Institutional", "social-films": "Social Films", "interviews": "Interviews", "real-estate-architecture": "Real Estate", "reels-virais": "Viral Reels", "documentarios": "Documentaries", "vsl": "VSL", "automotive": "Automotive", "special-projects": "Special Projects"},
     catInfo: {
+      "documentarios": "Real stories told with time: I study and follow the people, the place and what happens there, and I cut the film so the viewer feels part of the experience.",
       "vsl": "Sales videos: a script that holds attention from the first second to the offer, with editing that drives the pace so the viewer reaches the end ready to buy.",
       "commercial-sales": "Event coverage, commercial spaces and services happening for real, shot on location. No narration: just footage, storytelling and editing.",
       "brand-institutional": "Scripted videos about the service you offer and the problem it solves. Here the script is there to explain, not necessarily to tell a story.",

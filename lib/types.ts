@@ -35,11 +35,13 @@ export interface Project {
 
 export interface Video {
   id: string;
-  youtubeId: string;
-  url: string;
+  youtubeId: string; // vazio = vídeo só no site (ver file)
+  url: string; // vazio quando não está no YouTube
+  /** arquivo do próprio site (public/videos), tocado no lugar do YouTube */
+  file: string | null;
   title: string;
   description: string;
-  poster: string | null; // poster vertical próprio (9:16)
+  poster: string | null; // capa própria
   thumbnail: string; // fallback do YouTube
   clientId: string | null;
   projectId: string | null;

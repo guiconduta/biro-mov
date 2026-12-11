@@ -17,6 +17,7 @@ const duration = (s: number) => `${Math.floor(s / 60)}:${pad(s % 60)}`;
  * devolve um cinza de 120px em vez de erro, então quem decide é o tamanho da imagem que chegou.
  */
 function covers(v: PublicVideo) {
+  if (!v.youtubeId) return v.poster ? [v.poster] : [v.thumbnail]; // vídeo só no site: a capa é dele
   const yt = (name: string) => `https://i.ytimg.com/vi/${v.youtubeId}/${name}.jpg`;
   // vídeo deitado não tem o quadro vertical (oar2): começa pela capa grande comum
   const list = v.format === "16:9" ? [yt("maxresdefault"), yt("sddefault"), v.thumbnail] : [yt("oar2"), yt("maxresdefault"), yt("sddefault"), v.thumbnail];
@@ -352,7 +353,10 @@ export function WorkStage({
                   aria-hidden={a > 2 || undefined}
                 >
                   <div className="wk__card-in">
-                    {isCur && playing ? (
+                    {isCur && playing && v.file ? (
+                      // documentário: toca o arquivo do próprio site (o mesmo da grade da Home)
+                      <video src={v.file} poster={v.poster ?? undefined} controls autoPlay playsInline preload="auto" />
+                    ) : isCur && playing ? (
                       <iframe
                         ref={iframeRef}
                         src={ytEmbedSrc(v.youtubeId)}
@@ -429,10 +433,12 @@ export function WorkStage({
               <dd>{cur.format}</dd>
             </div>
           </dl>
-          <a href={cur.url} target="_blank" rel="noopener noreferrer" className="wk__yt">
-            Abrir no YouTube
-            <IconArrow size={14} />
-          </a>
+          {cur.url && (
+            <a href={cur.url} target="_blank" rel="noopener noreferrer" className="wk__yt">
+              Abrir no YouTube
+              <IconArrow size={14} />
+            </a>
+          )}
         </aside>
       </div>
 

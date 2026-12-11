@@ -42,24 +42,31 @@
     "visible": true
   },
   {
+    "id": "documentarios",
+    "label": "Documentários",
+    "description": "Histórias reais contadas com tempo: estudo e acompanho as pessoas, o lugar e o que acontece ali, e monto o filme para quem assiste se enturmar com a experiência.",
+    "order": 7,
+    "visible": true
+  },
+  {
     "id": "vsl",
     "label": "VSL",
     "description": "Vídeos de vendas: um roteiro que prende do primeiro segundo até a oferta, com a edição puxando o ritmo para quem assiste chegar no fim pronto para comprar.",
-    "order": 7,
+    "order": 8,
     "visible": true
   },
   {
     "id": "automotive",
     "label": "Automotivo",
     "description": "Para quem trabalha com carros. O vídeo mostra o cuidado com o carro e o resultado final, e deixa à vista o valor que existe no serviço.",
-    "order": 8,
+    "order": 9,
     "visible": true
   },
   {
     "id": "special-projects",
     "label": "Projetos especiais",
     "description": "Fora das caixas acima: curso, experimental, autoral.",
-    "order": 9,
+    "order": 10,
     "visible": false
   }
 ]

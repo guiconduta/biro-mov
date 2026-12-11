@@ -16,8 +16,9 @@ export function workMetadata(locale: Locale): Metadata {
 /** /work, /en/work e /es/work: a mesma biblioteca; só os textos da página mudam. */
 export function WorkPage({ locale }: { locale: Locale }) {
   const t = getStrings(locale);
-  // o palco 3D mostra os vídeos em pé; os deitados (16:9) entram só na aba VSL, com o palco horizontal
-  const videos = getLibrary().filter((v) => v.format === "9:16" || v.category === "vsl");
+  // o palco 3D mostra os vídeos em pé; os deitados (16:9) entram só nas abas deles (VSL, Documentários),
+  // com o palco horizontal — "Todas" segue só com os em pé (quem separa é o WorkStage)
+  const videos = getLibrary().filter((v) => v.format === "9:16" || v.format === "16:9");
   const usedClientIds = new Set(videos.map((v) => v.clientId).filter(Boolean));
   const clients = getClients()
     .filter((c) => usedClientIds.has(c.id))

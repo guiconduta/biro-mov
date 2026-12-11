@@ -91,7 +91,7 @@
 
 .wk__card-btn { position: relative; display: block; width: 100%; height: 100%; padding: 0; border: 0; background: none; color: inherit; cursor: pointer; }
 .wk__card-btn img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.wk__card-in iframe { display: block; width: 100%; height: 100%; border: 0; background: #000; }
+.wk__card-in iframe, .wk__card-in video { display: block; width: 100%; height: 100%; border: 0; background: #000; }
 /* cartões de lado ficam apagados; o do centro, limpo */
 .wk__card-shade { position: absolute; inset: 0; background: rgba(3, 8, 7, 0.6); transition: opacity 0.7s var(--ease); }
 .wk__card[data-pos="0"] .wk__card-shade { opacity: 0; }

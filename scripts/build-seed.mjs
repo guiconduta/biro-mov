@@ -33,6 +33,8 @@ const categories = [
   ["interviews", "Entrevistas", "Um jeito simples de gravar entrevistas longas, sobre qualquer assunto. Os vídeos promocionais feitos a partir delas também entram aqui."],
   ["real-estate-architecture", "Imobiliário", "Para corretores, imobiliárias e construtoras. O imóvel aparece com espaço, luz e acabamento no ritmo certo, para quem assiste já se imaginar ali dentro."],
   ["reels-virais", "Reels virais", "Vídeos curtos, em pé ou deitados, quase sempre com alguém falando para a câmera. Roteiro escrito para prender, cenas que mudam o tempo todo e efeitos sonoros, pensados para viralizar."],
+  // Documentários (2026-12-11): deitados, mesmo palco horizontal da VSL (texto meu, 2026-12-11)
+  ["documentarios", "Documentários", "Histórias reais contadas com tempo: estudo e acompanho as pessoas, o lugar e o que acontece ali, e monto o filme para quem assiste se enturmar com a experiência."],
   // VSL: os vídeos deitados (16:9); na roleta o palco vira horizontal (texto aprovado em 2026-12-11)
   ["vsl", "VSL", "Vídeos de vendas: um roteiro que prende do primeiro segundo até a oferta, com a edição puxando o ritmo para quem assiste chegar no fim pronto para comprar."],
   ["automotive", "Automotivo", "Para quem trabalha com carros. O vídeo mostra o cuidado com o carro e o resultado final, e deixa à vista o valor que existe no serviço."],
@@ -101,11 +103,11 @@ const rows = [
   [1, "kGig_W2sPYw", "Edição - Sol de Inverno v2 (Gabi Silva)", 63, "gabi-silva", "social-films", "gabi-reels", "e"],
   [2, "Bda1f9YJ1A4", "Edição - Sol de Inverno (Gabi Silva)", 72, "gabi-silva", "social-films", "gabi-reels", "e"],
   [3, "FfmcFHqCHWI", "Edição - Revelação (Gabi Silva)", 62, "gabi-silva", "social-films", "gabi-reels", "e"],
-  [4, "FxL0IlbTR08", "Edição - DeuCookie! (Gabi Silva)", 25, "gabi-silva", "social-films", "gabi-reels", "e"],
-  [5, "0CimA0hjBn8", "Edição - Edamami (Gabi Silva)", 60, "gabi-silva", "social-films", "gabi-reels", "e"],
-  [6, "2XYcwD68WMk", "Reel Simples - Gabi, Lambari Promo", 33, "gabi-silva", "social-films", "gabi-reels", "e"],
-  [7, "JRONQF6-Mlw", "Edição - Encerramento Pátio (Gabi Silva)", 188, "gabi-silva", "social-films", "gabi-reels", "e"],
-  [8, "Yz2bun3uItk", "Edição - Lambari Bar (Gabi Silva)", 135, "gabi-silva", "social-films", "gabi-reels", "e"],
+  [4, "FxL0IlbTR08", "Edição - DeuCookie! (Gabi Silva)", 25, "gabi-silva", "commercial-sales", "gabi-reels", "e"],
+  [5, "0CimA0hjBn8", "Edição - Edamami (Gabi Silva)", 60, "gabi-silva", "commercial-sales", "gabi-reels", "e"],
+  [6, "2XYcwD68WMk", "Reel Simples - Gabi, Lambari Promo", 33, "gabi-silva", "brand-institutional", "gabi-reels", "e"],
+  [7, "JRONQF6-Mlw", "Encerramento do Pátio", 188, "gabi-silva", "documentarios", null, "e"],
+  [8, "Yz2bun3uItk", "Edição - Lambari Bar (Gabi Silva)", 135, "gabi-silva", "brand-institutional", "gabi-reels", "e"],
   // [9, "Tzgx0OJyYv0", "Edição - Ano Novo 2026 (Gabi Silva)", ...] — removido do site a pedido (2026-12-04)
 
   [10, "Vl_NwqHcIoM", "Edição - Guilherme Matilha (Agitação Reels 04)", 0, "guilherme-matilha", "reels-virais", "gm-agitacao-reels", "e"],
@@ -126,7 +128,7 @@ const rows = [
   [23, "tXu3kfJEH-I", "Entrevista - Dia dos Namorados 01", 160, "amanda-linz", "interviews", "amanda-entrevistas", "de"],
   [24, "quZub2CGNPU", "Entrevista - Dia dos Namorados 02", 165, "amanda-linz", "interviews", "amanda-entrevistas", "de"],
   [25, "jIOjk-9351Y", "Entrevista - Amanda Linz ft Sussurra pt1", 21, "amanda-linz", "interviews", "amanda-entrevistas", "de"],
-  [26, "0Z660l6NO90", "Entrevista - Matilha Equilibrada (Shark Tank)", 103, "matilha-equilibrada", "interviews", null, "de"],
+  [26, "0Z660l6NO90", "Entrevista - Matilha Equilibrada (Shark Tank)", 103, "matilha-equilibrada", "brand-institutional", null, "de"],
   [27, "MFzyQa2lD90", "Entrevista - Video Edgar Baldasso", 247, "agon-sports-world", "interviews", null, "de"],
   [28, "BL7nZMLfBCA", "Reel Simples - Amanda Promo Entrevista", 53, "amanda-linz", "interviews", "amanda-entrevistas", "de"],
 
@@ -143,24 +145,24 @@ const rows = [
   [39, "VZqYX9FauCg", "Projeto Imobiliário - Chácara Arroz Vila Nova", 42, null, "real-estate-architecture", "imobiliario-avulsos", "de"],
   [40, "W_cXQ2PKJHI", "Projeto Imobiliário - Sítio Araquari v5", 36, null, "real-estate-architecture", "imobiliario-avulsos", "de"],
 
-  [41, "naqtVtqChh8", "Projeto Simples - DOMMA Day 01", 65, "domma", "brand-institutional", "domma-reels", "de"],
-  [42, "KNtDuY30XEY", "Projeto Simples - Domma Day 02", 54, "domma", "brand-institutional", "domma-reels", "de"],
-  [43, "43QolJyQS4w", "Projeto Simples - DOMMA Dia Das Mães", 48, "domma", "brand-institutional", "domma-reels", "de"],
-  [44, "5-YtmQJstUs", "Projeto Simples - DOMMA Viral 01", 14, "domma", "brand-institutional", "domma-reels", "de"],
+  [41, "naqtVtqChh8", "Projeto Simples - DOMMA Day 01", 65, "domma", "commercial-sales", "domma-reels", "de"],
+  [42, "KNtDuY30XEY", "Projeto Simples - Domma Day 02", 54, "domma", "commercial-sales", "domma-reels", "de"],
+  [43, "43QolJyQS4w", "Projeto Simples - DOMMA Dia Das Mães", 48, "domma", "commercial-sales", "domma-reels", "de"],
+  [44, "5-YtmQJstUs", "Projeto Simples - DOMMA Viral 01", 14, "domma", "commercial-sales", "domma-reels", "de"],
 
   [45, "pqYYLVO8CqA", "Projeto Simples - Amendonça Natal v1", 41, "amendonca-concretos", "brand-institutional", "amendonca-institucional", "de"],
   [46, "lF_hKL6_Vc0", "Projeto Simples - Obra D&T v2 (Amendonça)", 48, "amendonca-concretos", "brand-institutional", "amendonca-institucional", "de"],
   [47, "W-19s4dyCqY", "Projeto Simples - Apresentação Argamassa (Amendonça)", 67, "amendonca-concretos", "brand-institutional", "amendonca-institucional", "de"],
   [48, "KyHUregzJ7c", "Reel Simples - Amendonça Concretos Viral v1", 56, "amendonca-concretos", "brand-institutional", "amendonca-institucional", "de"],
-  [49, "nmMePfuJ-_o", "Reel Comercial - Amendonça Produção 01", 60, "amendonca-concretos", "commercial-sales", "amendonca-reel-comercial", "de"],
-  [50, "amZYkY7CPBo", "Reel Comercial - Apresentação Argamassa", 44, "amendonca-concretos", "commercial-sales", "amendonca-reel-comercial", "de"],
-  [51, "bIRiSXiphr0", "Reel Elaborado - Amendonça Argamassa Estabilizada v1", 47, "amendonca-concretos", "commercial-sales", "amendonca-reel-comercial", "de"],
+  [49, "nmMePfuJ-_o", "Reel Comercial - Amendonça Produção 01", 60, "amendonca-concretos", "brand-institutional", "amendonca-reel-comercial", "de"],
+  [50, "amZYkY7CPBo", "Reel Comercial - Apresentação Argamassa", 44, "amendonca-concretos", "brand-institutional", "amendonca-reel-comercial", "de"],
+  [51, "bIRiSXiphr0", "Reel Elaborado - Amendonça Argamassa Estabilizada v1", 47, "amendonca-concretos", "brand-institutional", "amendonca-reel-comercial", "de"],
 
   [52, "m5Kau1pubeU", "Reel Automotivo - Rover Sport PPF", 56, null, "automotive", "automotivo", "de"],
   [53, "jp4Qvhat6FY", "Reel Automotivo - PPF Carrera 911", 50, null, "automotive", "automotivo", "de"],
   [54, "29pQw_bGyM4", "Reel Automotivo - 911", 46, null, "automotive", "automotivo", "de"],
 
-  [55, "6-kz4sncEdM", "Reel Simples - Agon Sport World (Edgar Belasco)", 62, "agon-sports-world", "commercial-sales", "agon-reels", "de"],
+  [55, "6-kz4sncEdM", "Reel Simples - Agon Sport World (Edgar Belasco)", 62, "agon-sports-world", "brand-institutional", "agon-reels", "de"],
   [56, "9UZhlLdmZj0", "Reel Simples - Agon Sports World v1 (Coach Edgar)", 62, "agon-sports-world", "commercial-sales", "agon-reels", "de"],
 
   [57, "LVEKgRyPY_Y", "Projeto Simples - Treino v1", 49, "base-academia", "commercial-sales", null, "de"],
@@ -175,9 +177,17 @@ const rows = [
   // VSL (horizontais, 16:9) — funções confirmadas em 2026-12-11
   [64, "T9l7ntkyEI8", "VSL - Matilha Equilibrada", 345, "matilha-equilibrada", "vsl", null, "de"],
   [65, "IlaINvBlArg", "VSL - Festival Parental", 300, "festival-parental", "vsl", null, "gde"],
+
+  // Documentários (horizontais). Tocam o arquivo do próprio site (o mesmo da grade da Home);
+  // Raízes e Yndorfinados ainda não estão no YouTube (id vazio = sem botão "Abrir no YouTube")
+  [66, "", "Raízes", 196, null, "documentarios", null, "e"],
+  [67, "", "Yndorfinados", 217, null, "documentarios", null, "e"],
+  [68, "hWx64S44OUY", "Festival de Dança Joinville", 115, null, "documentarios", null, "e"],
 ];
 
 const AI_HIDDEN = new Set([61, 62, 63]);
+/** o mesmo vídeo subido duas vezes no YouTube: fica escondido, vale o outro (2026-12-11: 56 = cópia do 55) */
+const DUPLICATES = new Set([56]);
 /**
  * Reels virais (2026-12-11): Guima e Tábua Cronológica misturados, em vez de um cliente inteiro e
  * depois o outro. Ordem fixa (a mesma para todo mundo): número da linha, na sequência em que aparecem.
@@ -186,18 +196,28 @@ const AI_HIDDEN = new Set([61, 62, 63]);
 const REELS_MIX = [14, 11, 18, 20, 13, 15, 21, 10, 16, 22, 12, 19, 17];
 const reelsOrder = new Map(REELS_MIX.map((num, i) => [num, 10 + i]));
 /** vídeos deitados (16:9): só aparecem na aba VSL */
-const HORIZONTAL = new Set([59, 64, 65]);
+const HORIZONTAL = new Set([59, 64, 65, 66, 67, 7, 68]);
+/** documentários tocam o arquivo do site (public/videos), com a capa feita do próprio vídeo */
+const FILES = {
+  66: "raizes",
+  67: "yndorfinados",
+  7: "patio",
+  68: "festival-danca",
+};
+/** ordem dos documentários = a mesma da grade da Home */
+const DOCS_ORDER = new Map([[66, 66], [67, 67], [7, 68], [68, 69]]);
 
 const videos = rows.map(([num, yt, title, dur, clientId, category, projectId, roleKey]) => {
-  const hidden = AI_HIDDEN.has(num);
+  const hidden = AI_HIDDEN.has(num) || DUPLICATES.has(num);
   return {
     id: "v" + String(num).padStart(2, "0"),
     youtubeId: yt,
-    url: `https://www.youtube.com/watch?v=${yt}`,
+    url: yt ? `https://www.youtube.com/watch?v=${yt}` : "",
+    file: FILES[num] ? `/videos/${FILES[num]}.mp4` : null,
     title,
     description: "",
-    poster: null, // poster vertical próprio — pendente
-    thumbnail: `https://i.ytimg.com/vi/${yt}/hqdefault.jpg`,
+    poster: FILES[num] ? `/videos/${FILES[num]}-capa.webp` : null, // poster vertical próprio — pendente
+    thumbnail: yt ? `https://i.ytimg.com/vi/${yt}/hqdefault.jpg` : `/videos/${FILES[num]}-capa.webp`,
     clientId,
     projectId,
     category,
@@ -208,7 +228,7 @@ const videos = rows.map(([num, yt, title, dur, clientId, category, projectId, ro
     tier: hidden ? "archive" : "portfolio", // "selected" = curadoria posterior
     grade: null, // A/B/C — curadoria posterior, nunca público
     featured: false,
-    order: reelsOrder.get(num) ?? num,
+    order: reelsOrder.get(num) ?? DOCS_ORDER.get(num) ?? num,
     status: hidden ? "hidden" : "published",
   };
 });

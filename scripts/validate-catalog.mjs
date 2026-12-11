@@ -42,12 +42,13 @@ const Project = z.object({
 
 const Video = z.object({
   id: z.string().regex(/^v\d{2,}$/),
-  youtubeId: z.string().min(5),
-  url: z.string().url(),
+  youtubeId: z.string(), // vazio = vídeo só no site (file)
+  url: z.string(),
+  file: z.string().nullable(),
   title: z.string().min(1),
   description: z.string(),
   poster: z.string().nullable(),
-  thumbnail: z.string().url(),
+  thumbnail: z.string().min(1),
   clientId: slug.nullable(),
   projectId: slug.nullable(),
   category: slug,
@@ -152,7 +153,8 @@ uniq("categories", categories.map((c) => c.id));
 uniq("clients", clients.map((c) => c.id));
 uniq("projects", projects.map((p) => p.id));
 uniq("videos", videos.map((v) => v.id));
-uniq("videos.youtubeId", videos.map((v) => v.youtubeId));
+uniq("videos.youtubeId", videos.map((v) => v.youtubeId).filter(Boolean));
+for (const v of videos) if (!v.youtubeId && !v.file) fail(`videos "${v.id}": sem YouTube e sem arquivo`);
 
 for (const p of projects) {
   if (p.clientId !== null && !clientIds.has(p.clientId)) fail(`projects "${p.id}": clientId "${p.clientId}" não existe`);
